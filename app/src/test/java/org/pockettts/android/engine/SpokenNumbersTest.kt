@@ -32,7 +32,8 @@ class SpokenNumbersTest {
         assertEquals("the first step, the second round and the twenty-third entry", spoken("the 1st step, the 2nd round and the 23rd entry"))
         assertEquals("first, Open\n  second, Check\nthird, Save", spoken("1. Open\n  2) Check\n3. Save"))
         assertEquals("I have three. Then I leave.", spoken("I have 3. Then I leave."))
-        assertEquals("primer puesto, segunda ronda", spoken("1.º puesto, 2.ª ronda", "es-ES"))
+        assertEquals("primer puesto, segunda ronda, tercer intento", spoken("1.er puesto, 2.ª ronda, 3.er intento", "es-ES"))
+        assertEquals("El primero lleva dos coma cinco kilogramos.", spoken("El 1.º lleva 2,5 kg.", "es-ES"))
         assertEquals("prima fase", spoken("1ª fase", "it-IT"))
         assertEquals("primeiro, Abrir\nsegundo, Guardar", spoken("1. Abrir\n2) Guardar", "pt-PT"))
     }

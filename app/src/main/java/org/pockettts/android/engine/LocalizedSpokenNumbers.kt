@@ -79,15 +79,18 @@ internal class LocalizedSpokenNumbers(private val locale: Locale) {
             return@replace date(day, month.toInt(), year, monthFirst, hasArticle)?.plus(punctuation) ?: value
         }
 
-        val lexicalOrdinal = (if (isEnglish) englishOrdinal else romanceOrdinal).matchEntire(core)
+        val ordinalPattern = when (language) {
+            "en" -> englishOrdinal
+            "es" -> spanishOrdinal
+            else -> romanceOrdinal
+        }
+        val lexicalOrdinal = ordinalPattern.matchEntire(core)
         if (lexicalOrdinal != null) {
             val (_, digits, marker) = lexicalOrdinal.groupValues
             val n = digits.toLong()
             val canonicalMarker = marker.lowercase(Locale.ROOT)
             if (isEnglish && canonicalMarker != englishOrdinalSuffix(n)) return@replace value
-            val useAdjective = language == "es" && canonicalMarker != "ª" &&
-                text.getOrNull(match.range.last + 2)?.isLetter() == true
-            return@replace ordinal(n, canonicalMarker == "ª", useAdjective)?.plus(punctuation) ?: value
+            return@replace ordinal(n, canonicalMarker == "ª", canonicalMarker == "er")?.plus(punctuation) ?: value
         }
         quantity.matchEntire(value)?.let {
             val (_, sign, whole, fraction, symbol) = it.groupValues
@@ -198,6 +201,7 @@ internal class LocalizedSpokenNumbers(private val locale: Locale) {
         val isoDate = Regex("""([0-9]{4})-([0-9]{2})-([0-9]{2})""")
         val numericDate = Regex("""([0-9]{1,2})([/.-])([0-9]{1,2})\2([0-9]{4})""")
         val englishOrdinal = Regex("""([1-9][0-9]{0,14})(st|nd|rd|th)""", RegexOption.IGNORE_CASE)
+        val spanishOrdinal = Regex("""([1-9][0-9]{0,14})\.?(º|ª|(?<=\.)er)""", RegexOption.IGNORE_CASE)
         val romanceOrdinal = Regex("""([1-9][0-9]{0,14})\.?(º|ª)""")
         val feminineUnits = setOf("t", "s", "ms", "min", "h", "Wh", "kWh")
     }
