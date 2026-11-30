@@ -54,18 +54,26 @@ class ReadAloudActivity : Activity() {
         }
         screen.addView(Toolbar(this).apply {
             setTitle(R.string.read_aloud)
+            setTitleTextColor(getColor(R.color.pocket_ink))
             setNavigationIcon(R.drawable.ic_arrow_back)
             setNavigationContentDescription(R.string.read_aloud_back)
             setNavigationOnClickListener { finish() }
         }, LinearLayout.LayoutParams(-1, dp(56)))
         val content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        content.addView(TextView(this).apply { text = getString(R.string.read_aloud_help) })
+        content.addView(TextView(this).apply {
+            text = getString(R.string.read_aloud_help)
+            setTextColor(getColor(R.color.pocket_muted))
+        })
         input = EditText(this).apply {
             id = R.id.read_aloud_text
             hint = getString(R.string.read_aloud_text)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or
                 InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             minLines = 4
+            val top = paddingTop
+            val bottom = paddingBottom
+            setBackgroundResource(R.drawable.read_aloud_input_background)
+            setPaddingRelative(dp(12), top, dp(12), bottom)
             filters = arrayOf(InputFilter.LengthFilter(maxLength))
             // Keep shared text out of automatic view-state persistence.
             isSaveEnabled = false
@@ -73,8 +81,11 @@ class ReadAloudActivity : Activity() {
         }
         content.addView(input, LinearLayout.LayoutParams(-1, -2))
         volumeSlider = SpeechVolumeSlider(this).also { content.addView(it) }
-        content.addView(TextView(this).apply { setText(R.string.speech_volume_next_utterance) })
-        play = Button(this).apply {
+        content.addView(TextView(this).apply {
+            setText(R.string.speech_volume_next_utterance)
+            setTextColor(getColor(R.color.pocket_muted))
+        })
+        play = Button(this, null, 0, R.style.PocketPrimaryButton).apply {
             id = R.id.read_aloud_play
             text = getString(R.string.read_aloud_play)
             isEnabled = false

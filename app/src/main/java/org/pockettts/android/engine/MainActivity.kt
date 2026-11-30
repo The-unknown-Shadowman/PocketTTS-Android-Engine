@@ -123,11 +123,14 @@ class MainActivity : Activity() {
         content.addView(TextView(this).apply {
             text = getString(R.string.app_name)
             textSize = 26f
+            setTextColor(getColor(R.color.pocket_ink))
+            letterSpacing = -0.02f
             setTypeface(typeface, Typeface.BOLD)
         })
         content.addView(TextView(this).apply {
             text = getString(R.string.app_description)
             textSize = 15f
+            setTextColor(getColor(R.color.pocket_muted))
             setPadding(0, dp(8), 0, dp(20))
         })
 
@@ -135,6 +138,7 @@ class MainActivity : Activity() {
         content.addView(TextView(this).apply {
             text = getString(R.string.language_pack_help)
             textSize = 14f
+            setTextColor(getColor(R.color.pocket_muted))
             setPadding(0, dp(8), 0, dp(8))
         }, matchWidth())
         content.addView(Button(this).apply {
@@ -185,7 +189,7 @@ class MainActivity : Activity() {
             text = getString(R.string.speech_volume_help)
         }, matchWidth())
 
-        content.addView(Button(this).apply {
+        content.addView(Button(this, null, 0, R.style.PocketPrimaryButton).apply {
             text = getString(R.string.read_aloud)
             setOnClickListener { startActivity(Intent(this@MainActivity, ReadAloudActivity::class.java)) }
         }, matchWidth(top = 12))
@@ -530,6 +534,7 @@ class MainActivity : Activity() {
         addView(TextView(this@MainActivity).apply {
             text = label
             textSize = 18f
+            setTextColor(getColor(R.color.pocket_heading))
             setTypeface(typeface, Typeface.BOLD)
             setPadding(0, dp(18), 0, dp(6))
         })

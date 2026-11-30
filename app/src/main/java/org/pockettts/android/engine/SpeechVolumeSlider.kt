@@ -6,7 +6,7 @@ import android.widget.SeekBar
 import android.widget.TextView
 
 internal class SpeechVolumeSlider(context: Context) : LinearLayout(context) {
-    private val label = TextView(context)
+    private val label = TextView(context).apply { setTextColor(context.getColor(R.color.pocket_muted)) }
     private val slider = SeekBar(context).apply {
         max = (SpeechVolume.MAX - SpeechVolume.NORMAL) / STEP
     }

@@ -1,8 +1,6 @@
 <resources>
-    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:windowLightStatusBar">true</item>
+    <style name="PocketLightNavigationTheme" parent="PocketTheme">
         <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:statusBarColor">#FAFAFA</item>
-        <item name="android:navigationBarColor">#FAFAFA</item>
     </style>
+    <style name="AppTheme" parent="PocketLightNavigationTheme" />
 </resources>

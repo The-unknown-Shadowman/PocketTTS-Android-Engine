@@ -1,0 +1,5 @@
+<resources>
+    <style name="AppTheme" parent="PocketLightNavigationTheme">
+        <item name="android:buttonCornerRadius">12dp</item>
+    </style>
+</resources>
