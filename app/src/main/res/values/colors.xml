@@ -1,15 +1,15 @@
 <resources>
-    <color name="pocket_background">#F7F6FB</color>
+    <color name="pocket_background">#F2F7FC</color>
     <color name="pocket_surface">#FFFFFF</color>
-    <color name="pocket_ink">#211D35</color>
-    <color name="pocket_muted">#5F586F</color>
-    <color name="pocket_disabled">#766E85</color>
-    <color name="pocket_heading">#3F356D</color>
-    <color name="pocket_accent">#5342A8</color>
-    <color name="pocket_highlight">#245342A8</color>
-    <color name="pocket_selection">#DFD8FF</color>
-    <color name="pocket_control">#7B718E</color>
-    <color name="pocket_button_surface">#EAE5F7</color>
-    <color name="pocket_button_disabled">#F0ECF5</color>
-    <color name="pocket_field_stroke">#8A809C</color>
+    <color name="pocket_ink">#16283E</color>
+    <color name="pocket_muted">#455C74</color>
+    <color name="pocket_disabled">#64768B</color>
+    <color name="pocket_heading">#1C4875</color>
+    <color name="pocket_accent">#175BAA</color>
+    <color name="pocket_highlight">#24175BAA</color>
+    <color name="pocket_selection">#CCDEFA</color>
+    <color name="pocket_control">#617F9F</color>
+    <color name="pocket_button_surface">#DDEAF8</color>
+    <color name="pocket_button_disabled">#E9EFF6</color>
+    <color name="pocket_field_stroke">#7089A5</color>
 </resources>
