@@ -11,9 +11,14 @@ final class SpokenNumbersDeviceTest {
         check(Locale.GERMANY, "500000", "fünfhunderttausend");
         check(Locale.US, "1,000,000,000", "one billion");
         check(Locale.GERMANY, "1.000.000.000", "eine Milliarde");
-        String unchanged = "64 125 000500 500000th v500000 500000.wav 13:500000 " +
-                "192.168.1.43 2026-11-23 500000.25 500,000.25 .500000";
+        String unchanged = "000500 v500000 500000.wav 13:500000 192.168.1.43 .500000";
         check(Locale.US, unchanged, unchanged);
+        check(Locale.US, "On 05/01/2026 it weighs 2.5 kg.",
+                "On May first, two thousand twenty-six it weighs two point five kilograms.");
+        check(Locale.UK, "On 05/01/2026", "On the fifth of January two thousand twenty-six");
+        check(Locale.forLanguageTag("es-ES"), "2.º puesto con 2 kg", "segundo puesto con dos kilogramos");
+        check(Locale.ITALY, "Il 1 maggio 2026 con 2 kg.", "Il primo maggio duemilaventisei con due chilogrammi.");
+        check(Locale.forLanguageTag("pt-PT"), "1. Abrir\n2) Guardar", "primeiro, Abrir\nsegundo, Guardar");
         check(Locale.GERMANY, "500,000 und 500.000,25",
                 "fünfhundert Komma null null null und fünfhunderttausend Komma zwei fünf");
         check(Locale.GERMANY, "Am 1.5.2026 ist der 3. Termin.",
