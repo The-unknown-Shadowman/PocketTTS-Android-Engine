@@ -17,6 +17,7 @@ voice.
 
 [Download the signed APK](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.7/PocketTTS-Android-Engine-0.5.7.apk)
 · [Release notes and checksum](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.7)
+· [Language packs](#language-packs)
 · [Changelog](CHANGELOG.md)
 
 Pocket TTS spells out numbers, decimals, dates, ordinals, numbered lists, and
@@ -33,9 +34,26 @@ includes Stop and Back controls. Share a selection within Android's
 positions.
 
 Install over the previous official APK to keep imported model packs, voices,
-and settings. Fresh installations can get the existing ZIPs from
+and settings.
+
+## Language packs
+
+The app and model packs are separate downloads. The model ZIPs listed here are
+hosted in the 0.5.5 release and work with 0.5.7. For setup instructions, see
 [Install and use](#install-and-use).
 
+| Language | Release asset |
+| --- | --- |
+| English | [PocketTTS-english-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-english-FP32.zip) |
+| German | [PocketTTS-german-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-german-FP32.zip) |
+| Italian | [PocketTTS-italian-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-italian-FP32.zip) |
+| Portuguese | [PocketTTS-portuguese-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-portuguese-FP32.zip) |
+| Spanish | [PocketTTS-spanish-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-spanish-FP32.zip) |
+
+German experimental variants are also available as
+[PocketTTS-german-24L-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-german-24L-FP32.zip) and
+[PocketTTS-german-24L-INT8.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-german-24L-INT8.zip).
+The standard FP32 packs are the recommended starting point. See the [memory and latency notes](#compatibility-and-support) for the 24-layer variants.
 ## Compatibility and support
 
 The APK requires **Android 8.0 / API 26 or newer** and **ARM64 (`arm64-v8a`)**.
@@ -112,8 +130,8 @@ available as separate ZIP downloads; you do **not** need to export or build
 a model yourself.
 
 1. Install the APK from the [latest release](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest).
-2. In the app, tap **Download language packs**, expand **Assets** on the release
-   page, and download a model ZIP (not the source-code ZIP).
+2. Select a model ZIP from [Language packs](#language-packs), or tap
+   **Download language packs** in the app and choose a model ZIP under **Assets**.
 3. Open **Pocket TTS Android Engine** and import the model pack.
 4. Select the official bundled voice, or import a WAV reference that you have
    permission to use. A clear 5-15 second mono sample usually works well.
@@ -121,24 +139,6 @@ a model yourself.
 6. Open Android **Settings > Text-to-speech output > Preferred engine** and
    select **Pocket TTS Android Engine**.
 7. Restart the client application if it caches Android voices.
-
-The model ZIPs below are hosted with 0.5.5. These files are unchanged from v0.5.2; existing installations can keep their imported packs:
-
-| Language | Release asset |
-| --- | --- |
-| English | [PocketTTS-english-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-english-FP32.zip) |
-| German | [PocketTTS-german-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-german-FP32.zip) |
-| Italian | [PocketTTS-italian-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-italian-FP32.zip) |
-| Portuguese | [PocketTTS-portuguese-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-portuguese-FP32.zip) |
-| Spanish | [PocketTTS-spanish-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-spanish-FP32.zip) |
-
-German experimental variants are also available as
-[PocketTTS-german-24L-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-german-24L-FP32.zip) and
-[PocketTTS-german-24L-INT8.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-german-24L-INT8.zip).
-Start with the regular FP32 pack; see the memory and latency notes above for 24L.
-For older app versions without the download button, open the
-[model pack downloads](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.5)
-in a browser, download a model ZIP, and import it in the app.
 
 Only import model packs from trusted sources. ONNX graphs are processed by a
 native inference runtime; archive validation and size limits reduce accidental
