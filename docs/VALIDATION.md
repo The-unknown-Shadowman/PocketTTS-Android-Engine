@@ -1,5 +1,13 @@
 # Validation and compatibility checks
 
+## Release 0.5.7
+
+- The first signed 0.5.7 candidate updated 0.5.5 on an Android 14 emulator. The installed model checksum, selected voice and generation settings matched before and after the update.
+- The on-device number-format checks passed for all five model languages. The public Android TTS interface produced non-silent audio with each standard FP32 pack in a native x86_64 emulator test build. The maintainer listened to one sample per language and noted that the German sample was quieter. The speech volume setting can be adjusted for quieter voices.
+- Before-and-after emulator captures matched the labels and positions of 26 controls. Sharing text, persisting a volume change and navigating back from the read-aloud screen worked in the interface-refresh build.
+- The final signed blue build installed in place on an Android 16 phone. The installed APK checksum matched the release file and the app opened. All 25 JVM tests and Android lint passed.
+- [Issue #47's reporter](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/issues/47#issuecomment-7119162447) confirmed the earlier 0.5.6-rc2 number fix in AndBible and Tecarta with the English Q4 pack. The five 0.5.7 listening samples used the standard FP32 packs.
+
 ## Release 0.5.5
 
 Test date: October 25, 2026. Signed release APK, versionCode 25, using the same

@@ -29,7 +29,8 @@ Number expansion works offline.
 Adjust speech volume in Pocket's settings or on the read-aloud screen. That
 screen is also available through **Share → Pocket TTS** for plain text and
 includes Stop and Back controls. Share a selection within Android's
-4,000-character TTS input limit.
+4,000-character TTS input limit. The blue interface keeps the existing control
+positions.
 
 Install over the previous official APK to keep imported model packs, voices,
 and settings. Fresh installations can get the existing ZIPs from
