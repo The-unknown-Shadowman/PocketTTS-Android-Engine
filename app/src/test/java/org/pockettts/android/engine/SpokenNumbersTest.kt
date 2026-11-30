@@ -5,8 +5,7 @@ import org.junit.Test
 import java.util.Locale
 
 class SpokenNumbersTest {
-    private fun expand(text: String, language: String = "en") =
-        SpokenNumbers.replaceIntegers(text, language) { "[$it]" }
+    private fun expand(text: String) = SpokenNumbers.replaceEnglishIntegers(text) { "[$it]" }
 
     @Test fun groupedAndPlainEnglishIntegersKeepTheirValue() {
         assertEquals("There were [500000] men and [1234567] people.",
@@ -15,11 +14,9 @@ class SpokenNumbersTest {
     }
 
     @Test fun groupingFollowsTheModelLanguage() {
-        assertEquals("Es waren [500000] und [1234567].",
-            expand("Es waren 500.000 und 1.234.567.", "de"))
+        assertEquals("fünfhunderttausend", SpokenNumbers.normalize("500.000", Locale.GERMANY))
         assertEquals("500.000 and 1.234", expand("500.000 and 1.234"))
-        assertEquals("500,000 und 1,234", expand("500,000 und 1,234", "de"))
-        assertEquals("500,000", expand("500,000", "fr"))
+        assertEquals("500,000", SpokenNumbers.normalize("500,000", Locale.FRANCE))
     }
 
     @Test fun identifiersDecimalsDatesAndReferencesStayIntact() {
@@ -27,7 +24,6 @@ class SpokenNumbersTest {
             "3:500000 500000:3 2026-11-23 23/11/2026 1.2.3 192.168.1.43 " +
             "500,000.25 500000.25 .500000 +500000 -500000 500000–600000"
         assertEquals(text, expand(text))
-        assertEquals("500.000,25 und 500000,25", expand("500.000,25 und 500000,25", "de"))
     }
 
     @Test fun malformedGroupingIsNotPartiallyConverted() {

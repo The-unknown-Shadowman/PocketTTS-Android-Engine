@@ -77,4 +77,7 @@
     <string name="read_aloud_done">Finished reading.</string>
     <string name="read_aloud_reading">Reading…</string>
     <string name="read_aloud_stopped">Stopped.</string>
+    <string name="speech_volume">Speech volume</string>
+    <string name="speech_volume_value">Speech volume: %1$d%%</string>
+    <string name="speech_volume_help">Boosts Pocket TTS output in Read aloud and other apps. The Android media volume is adjusted separately.</string>
 </resources>

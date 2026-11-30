@@ -14,7 +14,12 @@ final class SpokenNumbersDeviceTest {
         String unchanged = "64 125 000500 500000th v500000 500000.wav 13:500000 " +
                 "192.168.1.43 2026-11-23 500000.25 500,000.25 .500000";
         check(Locale.US, unchanged, unchanged);
-        check(Locale.GERMANY, "500,000 und 500.000,25", "500,000 und 500.000,25");
+        check(Locale.GERMANY, "500,000 und 500.000,25",
+                "fünfhundert Komma null null null und fünfhunderttausend Komma zwei fünf");
+        check(Locale.GERMANY, "Am 1.5.2026 ist der 3. Termin.",
+                "Am ersten Mai zweitausendsechsundzwanzig ist der dritte Termin.");
+        check(Locale.GERMANY, "1. Öffnen\n2) Prüfen\n3. Speichern",
+                "erstens, Öffnen\nzweitens, Prüfen\ndrittens, Speichern");
         check(Locale.FRANCE, "500,000", "500,000");
         check(Locale.US, "Five hundred thousand men.", "Five hundred thousand men.");
     }

@@ -3,6 +3,7 @@ package org.pockettts.android.engine
 import android.app.Activity
 import android.content.Intent
 import android.media.AudioAttributes
+import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -32,6 +33,7 @@ class ReadAloudActivity : Activity() {
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
+        volumeControlStream = AudioManager.STREAM_MUSIC
         val maxLength = TextToSpeech.getMaxSpeechInputLength()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL

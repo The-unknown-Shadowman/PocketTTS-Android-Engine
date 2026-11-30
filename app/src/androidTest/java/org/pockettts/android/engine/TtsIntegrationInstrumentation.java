@@ -60,6 +60,10 @@ public final class TtsIntegrationInstrumentation extends Instrumentation {
                 synthesize("english-fp32", "There were five hundred thousand men in the army.", mode + "-en-words", false);
                 synthesize("german-fp32", "Es waren 500.000 Menschen in der Stadt.", mode + "-de-grouped", false);
                 synthesize("german-fp32", "Es waren fünfhunderttausend Menschen in der Stadt.", mode + "-de-words", false);
+                if ("numbers".equals(mode)) {
+                    synthesize("german-fp32", "Am 1.5.2026 ist der 3. Termin.", "numbers-de-date", false);
+                    synthesize("german-fp32", "1. Öffnen\n2. Prüfen\n3. Speichern", "numbers-de-list", false);
+                }
                 result.putString("result", "PASS: English/German number synthesis through Android TTS");
                 code = Activity.RESULT_OK;
                 return;

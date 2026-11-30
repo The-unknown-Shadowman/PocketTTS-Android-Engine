@@ -132,11 +132,12 @@ class PocketTtsService : TextToSpeechService() {
         try {
             var totalSamples = 0L
             var androidBlocks = 0
+            val gain = SpeechVolume.percent(this) / 100f
             val maxBlockBytes = callback.maxBufferSize.coerceAtLeast(2).let { it - (it % 2) }
             fun deliver(samples: FloatArray): Boolean {
                 if (samples.isEmpty()) return true
                 val pcm = ByteBuffer.allocate(samples.size * 2).order(ByteOrder.LITTLE_ENDIAN)
-                samples.forEach { pcm.putShort((it.coerceIn(-1f, 1f) * 32767f).toInt().toShort()) }
+                samples.forEach { pcm.putShort(SpeechVolume.pcm16(it, gain)) }
                 val bytes = pcm.array()
                 var offset = 0
                 while (offset < bytes.size) {
