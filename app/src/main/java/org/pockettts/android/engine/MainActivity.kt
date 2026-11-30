@@ -21,7 +21,6 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import android.widget.SeekBar
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
@@ -44,6 +43,7 @@ class MainActivity : Activity() {
     private lateinit var sentencePauseInput: EditText
     private lateinit var maxTextTokensInput: EditText
     private lateinit var statusView: TextView
+    private var speechVolumeSlider: SpeechVolumeSlider? = null
     private var packs: List<ModelPack> = emptyList()
     private var visibleVoices: List<PackVoice> = emptyList()
     private var currentPack: ModelPack? = null
@@ -86,6 +86,11 @@ class MainActivity : Activity() {
         }
         createUi()
         refreshData()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        speechVolumeSlider?.refresh()
     }
 
     private fun createUi() {
@@ -175,27 +180,7 @@ class MainActivity : Activity() {
         }, matchWidth())
 
         content.addLabel(getString(R.string.speech_volume))
-        val volume = SeekBar(this).apply {
-            max = (SpeechVolume.MAX - SpeechVolume.NORMAL) / 10
-            progress = (SpeechVolume.percent(this@MainActivity) - SpeechVolume.NORMAL) / 10
-        }
-        val volumeValue = TextView(this).apply {
-            text = getString(R.string.speech_volume_value, SpeechVolume.percent(this@MainActivity))
-        }
-        volume.contentDescription = volumeValue.text
-        volume.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(view: SeekBar, progress: Int, fromUser: Boolean) {
-                if (!fromUser) return
-                val percent = SpeechVolume.NORMAL + progress * 10
-                SpeechVolume.setPercent(this@MainActivity, percent)
-                volumeValue.text = getString(R.string.speech_volume_value, percent)
-                view.contentDescription = volumeValue.text
-            }
-            override fun onStartTrackingTouch(view: SeekBar) = Unit
-            override fun onStopTrackingTouch(view: SeekBar) = Unit
-        })
-        content.addView(volumeValue, matchWidth())
-        content.addView(volume, matchWidth())
+        speechVolumeSlider = SpeechVolumeSlider(this).also { content.addView(it, matchWidth()) }
         content.addView(TextView(this).apply {
             text = getString(R.string.speech_volume_help)
         }, matchWidth())

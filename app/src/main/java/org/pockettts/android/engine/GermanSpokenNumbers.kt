@@ -14,8 +14,11 @@ internal object GermanSpokenNumbers {
     private val shortDate = Regex("""([0-9]{1,2})\.([0-9]{1,2})""")
     private val integer = """(?:0|[1-9][0-9]{0,14}|[1-9][0-9]{0,2}(?:\.[0-9]{3}){1,4})"""
     private val number = Regex("""([+\-−]?)($integer)(?:,([0-9]{1,12}))?""")
+    private val quantity = Regex(
+        """${number.pattern}[ \t\u00a0\u202f]*((?-i:${GermanUnits.pattern}))(?![\p{L}\p{N}_/²³^]|[.-][\p{L}\p{N}_])"""
+    )
     private val wordsOrNumbers = Regex(
-        """(?:https?://|www\.)\S+|(?<![\p{L}\p{N}_])${namedDate.pattern}(?![\p{L}\p{N}_])|[+\-−]?[\p{L}\p{N}_]+(?:[.,:/+\-–−@][\p{L}\p{N}_]+)*[.)]?""",
+        """(?:https?://|www\.)\S+|(?<![\p{L}\p{N}_])${namedDate.pattern}(?![\p{L}\p{N}_])|(?<![\p{L}\p{N}_.,:/+\-–−@])${quantity.pattern}|[+\-−]?[\p{L}\p{N}_]+(?:[.,:/+\-–−@][\p{L}\p{N}_]+)*[.)]?""",
         RegexOption.IGNORE_CASE
     )
     private val dateCue = Regex("""(?iu)\b(am|vom|zum|seit|bis|ab|den|dem|des|der)\s+$""")
@@ -33,6 +36,14 @@ internal object GermanSpokenNumbers {
         if (value.first().isLetter() || value.first() == '_') return@replace value
         if (text.getOrNull(start - 1)?.let { it in ".,:/@_" } == true || versionCue.containsMatchIn(before)) {
             return@replace value
+        }
+        quantity.matchEntire(value)?.let { quantityMatch ->
+            val (_, sign, whole, fraction, symbol) = quantityMatch.groupValues
+            val integerValue = whole.replace(".", "").toLong()
+            val isOne = integerValue == 1L && fraction.isEmpty()
+            val spokenUnit = GermanUnits.spellOut(symbol, isOne)
+            return@replace if (isOne) signWord(sign) + spokenUnit
+                else speakNumber(sign, integerValue, fraction) + " " + spokenUnit
         }
 
         val suffix = value.last().takeIf { it == '.' || it == ')' }
@@ -93,14 +104,19 @@ internal object GermanSpokenNumbers {
             }
         }
 
-        val spoken = when (sign) {
-            "+" -> "plus "
-            "-", "−" -> "minus "
-            else -> ""
-        } + SpokenNumbers.german(integerValue)
+        speakNumber(sign, integerValue, fraction) + suffix?.toString().orEmpty()
+    }
+
+    private fun speakNumber(sign: String, number: Long, fraction: String): String {
         val decimal = if (fraction.isEmpty()) "" else " Komma " +
             fraction.map { SpokenNumbers.german(it.digitToInt().toLong()) }.joinToString(" ")
-        return@replace spoken + decimal + suffix?.toString().orEmpty()
+        return signWord(sign) + SpokenNumbers.german(number) + decimal
+    }
+
+    private fun signWord(sign: String): String = when (sign) {
+        "+" -> "plus "
+        "-", "−" -> "minus "
+        else -> ""
     }
 
     private fun date(dayText: String, month: Int, yearText: String, ending: String): String? {

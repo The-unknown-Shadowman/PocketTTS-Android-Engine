@@ -20,6 +20,10 @@ final class SpokenNumbersDeviceTest {
                 "Am ersten Mai zweitausendsechsundzwanzig ist der dritte Termin.");
         check(Locale.GERMANY, "1. Öffnen\n2) Prüfen\n3. Speichern",
                 "erstens, Öffnen\nzweitens, Prüfen\ndrittens, Speichern");
+        check(Locale.GERMANY, "Das wiegt 2,5 kg. In der Flasche ist 1 l.",
+                "Das wiegt zwei Komma fünf Kilogramm. In der Flasche ist ein Liter.");
+        check(Locale.GERMANY, "Heute sind es 20°C und 60 % Luftfeuchtigkeit.",
+                "Heute sind es zwanzig Grad Celsius und sechzig Prozent Luftfeuchtigkeit.");
         check(Locale.FRANCE, "500,000", "500,000");
         check(Locale.US, "Five hundred thousand men.", "Five hundred thousand men.");
     }

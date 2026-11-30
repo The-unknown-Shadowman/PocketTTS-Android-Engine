@@ -31,6 +31,13 @@ class ReadAloudActivity : Activity() {
     private var destroyed = false
     private var activeUtterance: String? = null
 
+    private var volumeSlider: SpeechVolumeSlider? = null
+
+    override fun onResume() {
+        super.onResume()
+        volumeSlider?.refresh()
+    }
+
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         volumeControlStream = AudioManager.STREAM_MUSIC
@@ -58,6 +65,8 @@ class ReadAloudActivity : Activity() {
             importantForAutofill = android.view.View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
         }
         content.addView(input, LinearLayout.LayoutParams(-1, -2))
+        volumeSlider = SpeechVolumeSlider(this).also { content.addView(it) }
+        content.addView(TextView(this).apply { setText(R.string.speech_volume_next_utterance) })
         play = Button(this).apply {
             id = R.id.read_aloud_play
             text = getString(R.string.read_aloud_play)

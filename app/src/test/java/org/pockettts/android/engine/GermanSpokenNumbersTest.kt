@@ -45,4 +45,20 @@ class GermanSpokenNumbersTest {
             "file-500000.wav, https://example.com/500000, person@example.com, 3–5"
         assertEquals(text, spoken(text))
     }
+
+    @Test fun germanQuantitiesSpeakUnitsWithOrWithoutASpace() {
+        assertEquals("zwei Komma fünf Kilogramm kosten zwölf Euro.", spoken("2,5 kg kosten 12€."))
+        assertEquals("ein Kilogramm, eine Minute, zwei Minuten und fünf Milliliter.",
+            spoken("1kg, 1 min, 2 min und 5\u202fml."))
+        assertEquals("minus zwölf Grad Celsius, achtzig Kilometer pro Stunde und zehn Prozent.",
+            spoken("−12°C, 80 km/h und 10 %."))
+        assertEquals("drei Quadratmeter, vier Kubikmeter und eine Kilowattstunde.",
+            spoken("3 m², 4 m³ und 1 kWh."))
+    }
+
+    @Test fun unitSymbolsRespectTokenBoundariesAndCapitalization() {
+        val text = "v2kg PK5kg 5kg.zip 3 m/sensor https://example.com/5kg 5ML 5Kg"
+        assertEquals("v2kg PK5kg 5kg.zip drei m/sensor https://example.com/5kg 5ML 5Kg", spoken(text))
+        assertEquals("2,5 kg", SpokenNumbers.normalize("2,5 kg", Locale.US))
+    }
 }
