@@ -81,4 +81,5 @@
     <string name="speech_volume_value">Speech volume: %1$d%%</string>
     <string name="speech_volume_help">Boosts Pocket TTS output in Read aloud and other apps. The Android media volume is adjusted separately.</string>
     <string name="speech_volume_next_utterance">Applies the next time you press Read aloud.</string>
+    <string name="read_aloud_back">Back</string>
 </resources>

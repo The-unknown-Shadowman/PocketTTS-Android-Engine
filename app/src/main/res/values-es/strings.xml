@@ -79,4 +79,5 @@
     <string name="speech_volume_value">Volumen de la voz: %1$d %%</string>
     <string name="speech_volume_help">Amplifica Pocket TTS en la lectura en voz alta y en otras aplicaciones. El volumen multimedia de Android se ajusta por separado.</string>
     <string name="speech_volume_next_utterance">Se aplica la próxima vez que pulses Leer en voz alta.</string>
+    <string name="read_aloud_back">Atrás</string>
 </resources>
