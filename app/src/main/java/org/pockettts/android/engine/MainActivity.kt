@@ -577,7 +577,7 @@ class MainActivity : Activity() {
         const val ACTION_SELF_TEST = "org.pockettts.android.engine.SELF_TEST"
         const val ACTION_MULTI_VOICE_SELF_TEST = "org.pockettts.android.engine.MULTI_VOICE_SELF_TEST"
         const val REPOSITORY_URL = "https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine"
-        const val LANGUAGE_PACKS_URL = "$REPOSITORY_URL/releases/tag/v0.5.5"
+        const val LANGUAGE_PACKS_URL = "$REPOSITORY_URL#language-packs"
         const val REQUEST_MODEL_PACK = 1001
         const val REQUEST_VOICE = 1002
         const val SAMPLE_RATE = 24_000

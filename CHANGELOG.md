@@ -6,7 +6,7 @@
 - Add speech volume adjustment from 100% to 200% in app settings and on the read-aloud screen. Add a back button to that screen.
 - Refresh the interface with a blue palette, rounded buttons, and a clearer read-aloud text field while keeping the existing controls and screen order.
 - Include the plain-text sharing destination and Uber engine-discovery fix from 0.5.6-rc1.
-- Keep compatibility with existing model packs and voices. The language-pack download button opens the release that hosts the ZIP files.
+- Keep compatibility with existing model packs and voices. The language-pack download button opens the ZIP download list on the repository home page.
 
 ## [0.5.6-rc2](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.6-rc2) — 2026-11-23
 

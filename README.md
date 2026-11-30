@@ -130,8 +130,8 @@ available as separate ZIP downloads; you do **not** need to export or build
 a model yourself.
 
 1. Install the APK from the [latest release](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest).
-2. Select a model ZIP from [Language packs](#language-packs), or tap
-   **Download language packs** in the app and choose a model ZIP under **Assets**.
+2. Select a model ZIP from [Language packs](#language-packs). The app's
+   **Download language packs** button opens that section directly.
 3. Open **Pocket TTS Android Engine** and import the model pack.
 4. Select the official bundled voice, or import a WAV reference that you have
    permission to use. A clear 5-15 second mono sample usually works well.
