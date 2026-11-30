@@ -13,79 +13,47 @@ voice.
 > See [compatibility and support](#compatibility-and-support) for requirements
 > and the environments covered by testing.
 
-## Current release: 0.5.5
+## Current release: 0.5.7
 
-[Download the signed APK](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-Android-Engine-0.5.5.apk)
-· [All downloads and checksums](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.5)
+[Download the signed APK](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.7/PocketTTS-Android-Engine-0.5.7.apk)
+· [Release notes and checksum](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.7)
+· [Language packs](#language-packs)
 · [Changelog](CHANGELOG.md)
 
-Version 0.5.5 fixes disabled Android TTS settings controls after reopening the
-settings page and adds independent speech-rate and pitch processing. It returns
-Android's ISO3 language/country identifiers, handles the sample-text activity,
-and normalizes both ISO2 and ISO3 language requests. Install it over the previous
-official APK to keep imported models and settings; the signing certificate is
-unchanged.
+Pocket TTS spells out numbers, decimals, dates, ordinals, numbered lists, and
+common units in the selected English, German, Italian, Portuguese, or Spanish
+model pack. For example, `2.5 kg` in English becomes “two point five kilograms”,
+and `2,5 kg` in Spanish becomes “dos coma cinco kilogramos”. The same preparation
+runs in **Read text aloud** and in apps using Pocket as their Android TTS engine.
+Number expansion works offline.
 
-On October 25, 2026, the signed APK passed public-client metadata, German and
-English file synthesis, independent speed/pitch measurements, and Android
-playback on an NX809J / Android 16 and an Android 14 emulator. Separate UI tests
-confirmed enabled sliders and sample playback controls after closing and
-reopening Settings on both. See [validation details](docs/VALIDATION.md) and the
-[device tests](docs/BUILDING.md#android-tts-integration-regression-test).
+Adjust speech volume in Pocket's settings or on the read-aloud screen. That
+screen is also available through **Share → Pocket TTS** for plain text and
+includes Stop and Back controls. Share a selection within Android's
+4,000-character TTS input limit. The blue interface keeps the existing control
+positions.
 
-[Issue #26](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/issues/26)
-tracks the original settings report. Uber Driver routing is a separate
-[issue #28](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/issues/28)
-and was confirmed working by the reporter with 0.5.6-rc1, including navigation
-and Android Auto playback.
+Install over the previous official APK to keep imported model packs, voices,
+and settings.
 
-## Latest preview: 0.5.6-rc2
+## Language packs
 
-[Download the signed preview APK](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.6-rc2/PocketTTS-Android-Engine-0.5.6-rc2.apk)
-· [Release notes and checksum](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.6-rc2)
+The app and model packs are separate downloads. The model ZIPs listed here are
+hosted in the 0.5.5 release and work with 0.5.7. For setup instructions, see
+[Install and use](#install-and-use).
 
-This preview adds English and German large-number pronunciation to the TTS
-service used by external apps and **Read text aloud**. Install over the official
-APK to retain existing model packs and settings. The stable release is 0.5.5.
+| Language | Release asset |
+| --- | --- |
+| English | [PocketTTS-english-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-english-FP32.zip) |
+| German | [PocketTTS-german-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-german-FP32.zip) |
+| Italian | [PocketTTS-italian-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-italian-FP32.zip) |
+| Portuguese | [PocketTTS-portuguese-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-portuguese-FP32.zip) |
+| Spanish | [PocketTTS-spanish-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-spanish-FP32.zip) |
 
-This is a focused number-pronunciation update. Listening tests still found a
-missing German sentence beginning in both the old and corrected app, plus
-artifacts in one corrected German sample. Those findings remain open in
-[issue #47](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/issues/47).
-See [the validation report](docs/VALIDATION.md) for test scope and listening results.
-
-## Uber compatibility candidate: 0.5.6-rc1
-
-[Download the signed test APK](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.6-rc1).
-The stable release remains 0.5.5. This candidate adds **Read text aloud** and
-an Android **Share → Pocket TTS** destination for plain text. Text is shown
-for review; speech starts only when you press **Read aloud**, using the pack
-and voice selected in Pocket TTS. **Stop** or leaving the screen stops reading.
-Share a selection within Android's 4,000-character TTS input limit.
-
-The share destination also makes Pocket discoverable to clients such as
-Uber Driver 4.602.10001 whose package queries include plain-text sharing but
-omit TTS-service discovery. This addresses the package filtering confirmed in
-[issue #28](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/issues/28).
-It does not override a client that explicitly selects Google. The reporter
-confirmed Uber navigation and Android Auto playback with this candidate;
-issue #28 is closed for that reported configuration.
-Existing imported model packs remain usable; install over the official APK.
-
-## Number pronunciation in 0.5.6-rc2
-
-The TTS service spells out standalone large integers in English and German
-before passing them to the model. For example, `500,000` in an English pack
-becomes “five hundred thousand”; `500.000` in a German pack becomes
-“fünfhunderttausend”. Ungrouped integers such as `500000` work too. This applies
-to external TTS clients and **Read text aloud** through the same service.
-
-The conversion covers integers from 1,000 through 999,999,999,999,999. Small
-numbers, leading-zero identifiers, decimals, dates, versions and chapter/verse
-references are left unchanged. Other model languages are unchanged. Text
-already split into separate requests by a client cannot be reassembled by this
-conversion. This requires an updated APK; existing model packs can be reused.
-
+German experimental variants are also available as
+[PocketTTS-german-24L-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-german-24L-FP32.zip) and
+[PocketTTS-german-24L-INT8.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-german-24L-INT8.zip).
+The standard FP32 packs are the recommended starting point. See the [memory and latency notes](#compatibility-and-support) for the 24-layer variants.
 ## Compatibility and support
 
 The APK requires **Android 8.0 / API 26 or newer** and **ARM64 (`arm64-v8a`)**.
@@ -158,12 +126,12 @@ accessibility or interactive workflow.
 ## Install and use
 
 The APK does **not** include model weights. Ready-to-use language packs are
-provided as separate ZIP downloads in the same release; you do **not** need to
-export or build a model yourself.
+available as separate ZIP downloads; you do **not** need to export or build
+a model yourself.
 
 1. Install the APK from the [latest release](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest).
-2. In the app, tap **Download language packs**, expand **Assets** on the release
-   page, and download a model ZIP (not the source-code ZIP).
+2. Select a model ZIP from [Language packs](#language-packs). The app's
+   **Download language packs** button opens that section directly.
 3. Open **Pocket TTS Android Engine** and import the model pack.
 4. Select the official bundled voice, or import a WAV reference that you have
    permission to use. A clear 5-15 second mono sample usually works well.
@@ -171,25 +139,6 @@ export or build a model yourself.
 6. Open Android **Settings > Text-to-speech output > Preferred engine** and
    select **Pocket TTS Android Engine**.
 7. Restart the client application if it caches Android voices.
-
-Ready-to-use packs are included in the current release. These model files
-are unchanged from v0.5.2; existing installations can keep their imported packs:
-
-| Language | Release asset |
-| --- | --- |
-| English | [PocketTTS-english-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest/download/PocketTTS-english-FP32.zip) |
-| German | [PocketTTS-german-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest/download/PocketTTS-german-FP32.zip) |
-| Italian | [PocketTTS-italian-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest/download/PocketTTS-italian-FP32.zip) |
-| Portuguese | [PocketTTS-portuguese-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest/download/PocketTTS-portuguese-FP32.zip) |
-| Spanish | [PocketTTS-spanish-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest/download/PocketTTS-spanish-FP32.zip) |
-
-German experimental variants are also available as
-[PocketTTS-german-24L-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest/download/PocketTTS-german-24L-FP32.zip) and
-[PocketTTS-german-24L-INT8.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest/download/PocketTTS-german-24L-INT8.zip).
-Start with the regular FP32 pack; see the memory and latency notes above for 24L.
-For older app versions without the download button, open the
-[release downloads](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest)
-in a browser, download a model ZIP, and import it in the app.
 
 Only import model packs from trusted sources. ONNX graphs are processed by a
 native inference runtime; archive validation and size limits reduce accidental

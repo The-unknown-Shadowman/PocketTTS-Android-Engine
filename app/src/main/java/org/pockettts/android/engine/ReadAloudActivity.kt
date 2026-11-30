@@ -3,6 +3,7 @@ package org.pockettts.android.engine
 import android.app.Activity
 import android.content.Intent
 import android.media.AudioAttributes
+import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -15,6 +16,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import java.util.UUID
@@ -30,33 +32,60 @@ class ReadAloudActivity : Activity() {
     private var destroyed = false
     private var activeUtterance: String? = null
 
+    private var volumeSlider: SpeechVolumeSlider? = null
+
+    override fun onResume() {
+        super.onResume()
+        volumeSlider?.refresh()
+    }
+
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
+        volumeControlStream = AudioManager.STREAM_MUSIC
         val maxLength = TextToSpeech.getMaxSpeechInputLength()
-        val content = LinearLayout(this).apply {
+        val screen = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(20), dp(20), dp(20))
         }
-        ViewCompat.setOnApplyWindowInsetsListener(content) { view, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(screen) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
             view.setPadding(dp(20), bars.top + dp(20), dp(20), bars.bottom + dp(20))
             insets
         }
-        content.addView(TextView(this).apply { text = getString(R.string.read_aloud); textSize = 24f })
-        content.addView(TextView(this).apply { text = getString(R.string.read_aloud_help) })
+        screen.addView(Toolbar(this).apply {
+            setTitle(R.string.read_aloud)
+            setTitleTextColor(getColor(R.color.pocket_ink))
+            setNavigationIcon(R.drawable.ic_arrow_back)
+            setNavigationContentDescription(R.string.read_aloud_back)
+            setNavigationOnClickListener { finish() }
+        }, LinearLayout.LayoutParams(-1, dp(56)))
+        val content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        content.addView(TextView(this).apply {
+            text = getString(R.string.read_aloud_help)
+            setTextColor(getColor(R.color.pocket_muted))
+        })
         input = EditText(this).apply {
             id = R.id.read_aloud_text
             hint = getString(R.string.read_aloud_text)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or
                 InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             minLines = 4
+            val top = paddingTop
+            val bottom = paddingBottom
+            setBackgroundResource(R.drawable.read_aloud_input_background)
+            setPaddingRelative(dp(12), top, dp(12), bottom)
             filters = arrayOf(InputFilter.LengthFilter(maxLength))
             // Keep shared text out of automatic view-state persistence.
             isSaveEnabled = false
             importantForAutofill = android.view.View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
         }
         content.addView(input, LinearLayout.LayoutParams(-1, -2))
-        play = Button(this).apply {
+        volumeSlider = SpeechVolumeSlider(this).also { content.addView(it) }
+        content.addView(TextView(this).apply {
+            setText(R.string.speech_volume_next_utterance)
+            setTextColor(getColor(R.color.pocket_muted))
+        })
+        play = Button(this, null, 0, R.style.PocketPrimaryButton).apply {
             id = R.id.read_aloud_play
             text = getString(R.string.read_aloud_play)
             isEnabled = false
@@ -76,7 +105,8 @@ class ReadAloudActivity : Activity() {
         })
         status = TextView(this).apply { id = R.id.read_aloud_status }
         content.addView(status)
-        setContentView(ScrollView(this).apply { addView(content) })
+        screen.addView(ScrollView(this).apply { addView(content) }, LinearLayout.LayoutParams(-1, 0, 1f))
+        setContentView(screen)
 
         val shared = if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
             runCatching { intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString() }.getOrNull()

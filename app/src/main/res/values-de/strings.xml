@@ -75,4 +75,9 @@
     <string name="read_aloud_done">Vorlesen beendet.</string>
     <string name="read_aloud_reading">Wird vorgelesen…</string>
     <string name="read_aloud_stopped">Gestoppt.</string>
+    <string name="speech_volume">Sprachlautstärke</string>
+    <string name="speech_volume_value">Sprachlautstärke: %1$d %%</string>
+    <string name="speech_volume_help">Verstärkt Pocket TTS beim Vorlesen und in anderen Apps. Die Android-Medienlautstärke stellst du separat ein.</string>
+    <string name="speech_volume_next_utterance">Gilt ab dem nächsten Tippen auf Vorlesen.</string>
+    <string name="read_aloud_back">Zurück</string>
 </resources>

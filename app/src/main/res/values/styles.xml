@@ -1,7 +1,27 @@
 <resources>
-    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+    <style name="PocketTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorBackground">@color/pocket_background</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:statusBarColor">#FAFAFA</item>
-        <item name="android:navigationBarColor">#FAFAFA</item>
+        <item name="android:statusBarColor">@color/pocket_background</item>
+        <item name="android:navigationBarColor">@color/pocket_background</item>
+        <item name="android:colorAccent">@color/pocket_accent</item>
+        <item name="android:colorControlNormal">@color/pocket_control</item>
+        <item name="android:colorControlHighlight">@color/pocket_highlight</item>
+        <item name="android:colorButtonNormal">@color/pocket_button_fill</item>
+        <item name="android:textColorPrimary">@color/pocket_text_primary</item>
+        <item name="android:textColorSecondary">@color/pocket_muted</item>
+        <item name="android:textColorHint">@color/pocket_muted</item>
+        <item name="android:textColorHighlight">@color/pocket_selection</item>
+        <item name="android:buttonStyle">@style/PocketButton</item>
+    </style>
+
+    <style name="AppTheme" parent="PocketTheme" />
+
+    <style name="PocketButton" parent="android:style/Widget.Material.Light.Button">
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="PocketPrimaryButton" parent="android:style/Widget.Material.Button.Colored">
+        <item name="android:stateListAnimator">@null</item>
     </style>
 </resources>

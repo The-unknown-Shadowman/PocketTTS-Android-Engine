@@ -33,8 +33,8 @@ android {
         testInstrumentationRunner = "org.pockettts.android.engine.TtsIntegrationInstrumentation"
         minSdk = 26
         targetSdk = 35
-        versionCode = 27
-        versionName = "0.5.6-rc2"
+        versionCode = 32
+        versionName = "0.5.7"
         ndk { abiFilters += listOf("arm64-v8a") }
         externalNativeBuild {
             cmake { cppFlags += listOf("-std=c++17", "-O3") }
@@ -70,6 +70,7 @@ android {
 }
 
 dependencies {
+    implementation("com.ibm.icu:icu4j:78.2")
     implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.appcompat:appcompat:1.8.0")
     testImplementation("junit:junit:4.13.2")

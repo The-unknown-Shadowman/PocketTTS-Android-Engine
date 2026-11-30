@@ -25,8 +25,8 @@ voices/
 
 ## Download ready-to-use packs
 
-Open the [latest release](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/latest)
-and expand **Assets**. Download `PocketTTS-<language>-FP32.zip` for English,
+Open the [Language packs section](../README.md#language-packs) on the repository
+home page, or tap **Download language packs** in the app. Download `PocketTTS-<language>-FP32.zip` for English,
 German, Italian, Portuguese, or Spanish, then use **Import language pack (.zip)**
 in the app. The APK and model ZIP are separate downloads. The source-code ZIP
 is not a model pack. Model export below is optional for contributors and custom

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.7](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.7) — 2026-11-30
+
+- Spell out numbers, decimals, dates, ordinals, numbered lists, and common units before synthesis in the selected English, German, Italian, Portuguese, or Spanish model pack. This applies to Android TTS clients and the built-in read-aloud screen.
+- Add speech volume adjustment from 100% to 200% in app settings and on the read-aloud screen. Add a back button to that screen.
+- Refresh the interface with a blue palette, rounded buttons, and a clearer read-aloud text field while keeping the existing controls and screen order.
+- Include the plain-text sharing destination and Uber engine-discovery fix from 0.5.6-rc1.
+- Keep compatibility with existing model packs and voices. The language-pack download button opens the ZIP download list on the repository home page.
+
 ## [0.5.6-rc2](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.6-rc2) — 2026-11-23
 
 - Spell out standalone English and German integers from 1,000 to 999,999,999,999,999 before synthesis, using the selected model pack language. English `500,000` and `500000` become “five hundred thousand”; German `500.000` becomes “fünfhunderttausend”.

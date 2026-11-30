@@ -7,6 +7,7 @@ import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -42,6 +43,7 @@ class MainActivity : Activity() {
     private lateinit var sentencePauseInput: EditText
     private lateinit var maxTextTokensInput: EditText
     private lateinit var statusView: TextView
+    private var speechVolumeSlider: SpeechVolumeSlider? = null
     private var packs: List<ModelPack> = emptyList()
     private var visibleVoices: List<PackVoice> = emptyList()
     private var currentPack: ModelPack? = null
@@ -86,7 +88,13 @@ class MainActivity : Activity() {
         refreshData()
     }
 
+    override fun onResume() {
+        super.onResume()
+        speechVolumeSlider?.refresh()
+    }
+
     private fun createUi() {
+        volumeControlStream = AudioManager.STREAM_MUSIC
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(20), dp(20), dp(32))
@@ -115,11 +123,14 @@ class MainActivity : Activity() {
         content.addView(TextView(this).apply {
             text = getString(R.string.app_name)
             textSize = 26f
+            setTextColor(getColor(R.color.pocket_ink))
+            letterSpacing = -0.02f
             setTypeface(typeface, Typeface.BOLD)
         })
         content.addView(TextView(this).apply {
             text = getString(R.string.app_description)
             textSize = 15f
+            setTextColor(getColor(R.color.pocket_muted))
             setPadding(0, dp(8), 0, dp(20))
         })
 
@@ -127,13 +138,14 @@ class MainActivity : Activity() {
         content.addView(TextView(this).apply {
             text = getString(R.string.language_pack_help)
             textSize = 14f
+            setTextColor(getColor(R.color.pocket_muted))
             setPadding(0, dp(8), 0, dp(8))
         }, matchWidth())
         content.addView(Button(this).apply {
             text = getString(R.string.download_language_packs)
             setOnClickListener {
                 runCatching {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("$REPOSITORY_URL/releases/latest")))
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(LANGUAGE_PACKS_URL)))
                 }.onFailure {
                     Toast.makeText(this@MainActivity, R.string.error_open_downloads, Toast.LENGTH_LONG).show()
                 }
@@ -171,7 +183,13 @@ class MainActivity : Activity() {
             setOnClickListener { saveSettings() }
         }, matchWidth())
 
-        content.addView(Button(this).apply {
+        content.addLabel(getString(R.string.speech_volume))
+        speechVolumeSlider = SpeechVolumeSlider(this).also { content.addView(it, matchWidth()) }
+        content.addView(TextView(this).apply {
+            text = getString(R.string.speech_volume_help)
+        }, matchWidth())
+
+        content.addView(Button(this, null, 0, R.style.PocketPrimaryButton).apply {
             text = getString(R.string.read_aloud)
             setOnClickListener { startActivity(Intent(this@MainActivity, ReadAloudActivity::class.java)) }
         }, matchWidth(top = 12))
@@ -516,6 +534,7 @@ class MainActivity : Activity() {
         addView(TextView(this@MainActivity).apply {
             text = label
             textSize = 18f
+            setTextColor(getColor(R.color.pocket_heading))
             setTypeface(typeface, Typeface.BOLD)
             setPadding(0, dp(18), 0, dp(6))
         })
@@ -558,6 +577,7 @@ class MainActivity : Activity() {
         const val ACTION_SELF_TEST = "org.pockettts.android.engine.SELF_TEST"
         const val ACTION_MULTI_VOICE_SELF_TEST = "org.pockettts.android.engine.MULTI_VOICE_SELF_TEST"
         const val REPOSITORY_URL = "https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine"
+        const val LANGUAGE_PACKS_URL = "$REPOSITORY_URL#language-packs"
         const val REQUEST_MODEL_PACK = 1001
         const val REQUEST_VOICE = 1002
         const val SAMPLE_RATE = 24_000

@@ -11,10 +11,24 @@ final class SpokenNumbersDeviceTest {
         check(Locale.GERMANY, "500000", "fünfhunderttausend");
         check(Locale.US, "1,000,000,000", "one billion");
         check(Locale.GERMANY, "1.000.000.000", "eine Milliarde");
-        String unchanged = "64 125 000500 500000th v500000 500000.wav 13:500000 " +
-                "192.168.1.43 2026-11-23 500000.25 500,000.25 .500000";
+        String unchanged = "000500 v500000 500000.wav 13:500000 192.168.1.43 .500000";
         check(Locale.US, unchanged, unchanged);
-        check(Locale.GERMANY, "500,000 und 500.000,25", "500,000 und 500.000,25");
+        check(Locale.US, "On 05/01/2026 it weighs 2.5 kg.",
+                "On May first, two thousand twenty-six it weighs two point five kilograms.");
+        check(Locale.UK, "On 05/01/2026", "On the fifth of January two thousand twenty-six");
+        check(Locale.forLanguageTag("es-ES"), "2.º puesto con 2 kg", "segundo puesto con dos kilogramos");
+        check(Locale.ITALY, "Il 1 maggio 2026 con 2 kg.", "Il primo maggio duemilaventisei con due chilogrammi.");
+        check(Locale.forLanguageTag("pt-PT"), "1. Abrir\n2) Guardar", "primeiro, Abrir\nsegundo, Guardar");
+        check(Locale.GERMANY, "500,000 und 500.000,25",
+                "fünfhundert Komma null null null und fünfhunderttausend Komma zwei fünf");
+        check(Locale.GERMANY, "Am 1.5.2026 ist der 3. Termin.",
+                "Am ersten Mai zweitausendsechsundzwanzig ist der dritte Termin.");
+        check(Locale.GERMANY, "1. Öffnen\n2) Prüfen\n3. Speichern",
+                "erstens, Öffnen\nzweitens, Prüfen\ndrittens, Speichern");
+        check(Locale.GERMANY, "Das wiegt 2,5 kg. In der Flasche ist 1 l.",
+                "Das wiegt zwei Komma fünf Kilogramm. In der Flasche ist ein Liter.");
+        check(Locale.GERMANY, "Heute sind es 20°C und 60 % Luftfeuchtigkeit.",
+                "Heute sind es zwanzig Grad Celsius und sechzig Prozent Luftfeuchtigkeit.");
         check(Locale.FRANCE, "500,000", "500,000");
         check(Locale.US, "Five hundred thousand men.", "Five hundred thousand men.");
     }
