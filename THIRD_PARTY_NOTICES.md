@@ -15,7 +15,7 @@ by Kyutai, VolgaGerm, Microsoft, Google, mackron, Google Play, Android, or Layla
 | dr_libs / dr_wav | WAV decoding | [mackron/dr_libs](https://github.com/mackron/dr_libs) | Public domain or MIT-0, at the user's option |
 | AndroidX Core and AppCompat | Android application support libraries | [androidx/androidx](https://github.com/androidx/androidx) | Apache-2.0 |
 | Sonic | Streaming speech speed and pitch processing | [waywardgeek/sonic](https://github.com/waywardgeek/sonic) | Apache-2.0; pinned source and license in `vendor/sonic` |
-| Unicode ICU4J 78.2 | Localized spellout and measurement units for the four additional model languages | [unicode-org/icu](https://github.com/unicode-org/icu/tree/release-78.2) | Unicode-3.0 and accompanying notices in the bundled ICU license |
+| Unicode ICU4J 79.1 | Localized spellout and measurement units for the four additional model languages | [unicode-org/icu](https://github.com/unicode-org/icu/tree/release-79.1) | Unicode-3.0 and accompanying notices in the bundled ICU license |
 | Kotlin | Android application language/runtime | [JetBrains/kotlin](https://github.com/JetBrains/kotlin) | Apache-2.0 |
 | Gradle | Build system | [gradle/gradle](https://github.com/gradle/gradle) | Apache-2.0 |
 
