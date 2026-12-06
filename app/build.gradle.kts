@@ -70,7 +70,7 @@ android {
 }
 
 dependencies {
-    implementation("com.ibm.icu:icu4j:78.2")
+    implementation("com.ibm.icu:icu4j:79.1")
     implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.appcompat:appcompat:1.8.0")
     testImplementation("junit:junit:4.13.2")
