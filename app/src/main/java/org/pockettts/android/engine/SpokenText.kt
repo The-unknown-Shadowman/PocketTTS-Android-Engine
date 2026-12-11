@@ -9,6 +9,23 @@ internal object SpokenText {
     private val dictionaries = ConcurrentHashMap<String, Dictionary>()
     private val protected = Regex("""(?:https?://|www\.|mailto:)\S+|[\w.+-]+@[\w.-]+\.[a-z]{2,}""", RegexOption.IGNORE_CASE)
 
+    private val bullet = Regex(
+        """(?m)^[ \t\u00a0]*(?![-*_](?:[ \t]*[-*_]){2,}[ \t]*$)""" +
+            """(?:[-+*–—][ \t\u00a0]+|[•◦▪▫‣●○][ \t\u00a0]*)(?:\[[ xX]\][ \t\u00a0]+)?(?=\S)"""
+    )
+
+    /** Keep actual item boundaries separate from punctuation inside each item. */
+    fun synthesisParts(text: String, locale: Locale): List<String> {
+        if (!bullet.containsMatchIn(text)) return listOf(normalize(text, locale))
+        return bullet.splitToSequence(text).map { part ->
+            val spoken = normalize(part.trim(), locale).trimEnd(',', ';', ':').trimEnd()
+            if (spoken.isEmpty() || spoken.last() in ".!?") spoken else "$spoken."
+        }.filter { it.isNotBlank() }.toList()
+    }
+
+    // The native engine already appends its configured pause to each utterance.
+    fun extraListPauseMs(sentencePauseMs: Int) = (500 - sentencePauseMs).coerceIn(0, 500)
+
     fun normalize(text: String, locale: Locale): String {
         val lang = locale.language
         if (lang !in languages || text.isBlank()) return text

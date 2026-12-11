@@ -42,6 +42,25 @@ class SpokenTextTest {
         assertEquals("von drei Euro sechzehn Cent bis vier Euro fünfundzwanzig Cent", say("von 3,16 bis 4,25 Euro"))
     }
 
+    @Test fun unorderedListItemsKeepDistinctPauses() {
+        fun parts(text: String) = SpokenText.synthesisParts(text, Locale.GERMANY)
+        for (marker in listOf("-", "+", "*", "•", "◦", "▪", "▫", "‣", "●", "○", "–", "—")) {
+            assertEquals(listOf("Einkauf.", "Brot.", "Milch.", "Äpfel!"),
+                parts("Einkauf:\r\n  $marker Brot,\r\n$marker Milch\r\n\r\n$marker Äpfel!"))
+        }
+        assertEquals(listOf("Brot.", "Käse."), parts("•Brot\n•Käse"))
+        assertEquals(listOf("Milch.", "Brot."), parts("- [ ] Milch\n- [x] Brot"))
+        assertEquals(listOf("acht Uhr fünf.", "drei Euro sechzehn Cent."), parts("- 08:05 Uhr\n- 3,16 €"))
+        assertEquals(listOf("Bread.", "Milk."), SpokenText.synthesisParts("* Bread\n* Milk", Locale.US))
+        for (text in listOf("A - B", "Wort–Wort", "-5 °C\n+8 °C", "Erstens.\nZweitens.", "1. Eins\n2. Zwei",
+                "08:05–10:30 Uhr", "3,16–4,25 €", "Vorher\n- - -\nNachher", "Ein Satz\nüber zwei Zeilen.")) {
+            assertEquals(listOf(say(text)), parts(text))
+        }
+        assertEquals(250, SpokenText.extraListPauseMs(250))
+        assertEquals(500, SpokenText.extraListPauseMs(0))
+        assertEquals(0, SpokenText.extraListPauseMs(700))
+    }
+
     @Test fun germanVerseListsAndChapterChanges() {
         assertEquals("Johannes Kapitel drei, Vers sechzehn.", say("Joh 3,16."))
         assertEquals("Erster Korintherbrief Kapitel dreizehn, Verse vier bis sieben, Kapitel vierzehn, Vers eins.",
