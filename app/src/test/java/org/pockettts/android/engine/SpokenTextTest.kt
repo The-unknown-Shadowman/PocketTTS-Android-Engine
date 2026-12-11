@@ -1,0 +1,78 @@
+package org.pockettts.android.engine
+
+import org.junit.Assert.*
+import org.junit.Test
+import java.util.Locale
+
+class SpokenTextTest {
+    private fun say(text: String, tag: String = "de-DE") = SpokenText.normalize(text, Locale.forLanguageTag(tag))
+
+    @Test fun germanVerseListsAndChapterChanges() {
+        assertEquals("Johannes Kapitel drei, Vers sechzehn.", say("Joh 3,16."))
+        assertEquals("Erster Korintherbrief Kapitel dreizehn, Verse vier bis sieben, Kapitel vierzehn, Vers eins.",
+            say("1. Kor. 13,4–7; 14,1."))
+        assertEquals("Psalm dreiundzwanzig, Verse eins bis vier", say("Ps 23,1–4"))
+        assertEquals("Johannes Kapitel drei, Vers sechzehn bis Kapitel vier, Vers zwei", say("Joh 3,16–4,2"))
+        assertEquals("Matthäus Kapitel fünf, Verse drei, fünf und sieben", say("Mt 5,3.5.7"))
+        assertEquals("Erstes Buch Mose Kapitel eins, Vers eins", say("1. Mose 1,1"))
+        assertEquals("Johannes Kapitel drei, Vers sechzehn und die folgenden Verse.", say("Joh. 3,16ff."))
+        assertEquals("Johannes Kapitel drei, Verse sechzehn a bis siebzehn b", say("Joh 3,16a–17b"))
+        assertEquals("Vers sechzehn, Denn es ist so.", say("¹⁶Denn es ist so."))
+    }
+
+    @Test fun everydayValuesAndReferencesStayDistinct() {
+        assertEquals("Um drei Uhr sechzehn kosten zwei Kilogramm drei Komma eins sechs Euro.",
+            say("Um 3:16 Uhr kosten 2 kg 3,16 €."))
+        assertEquals("Spielstand drei zu zwei, Format sechzehn zu neun.", say("Spielstand 3:2, Format 16:9."))
+        assertEquals("acht Uhr null fünf bis zehn Uhr dreißig", say("08:05–10:30 Uhr"))
+        assertEquals("Version 1.2.3, 192.168.1.43, https://example.com/John3:16?a=5&b=4",
+            say("Version 1.2.3, 192.168.1.43, https://example.com/John3:16?a=5&b=4"))
+        assertEquals("Kaffee und Tee, Menü, dann Einstellungen, dann Ton.", say("Kaffee & Tee; Menü → Einstellungen → Ton."))
+        assertEquals("Du hast recht, Das stimmt.", say("Du hast recht: Das stimmt."))
+        assertEquals("zum Beispiel eins Komma fünf Liter und zwei Esslöffel", say("z. B. 1½ l und 2 EL"))
+        assertEquals("drei minus zwei gleich eins", say("3-2=1"))
+        assertEquals("Akku fünftausend Milliamperestunden", say("🔋 Akku 5000 mAh"))
+        assertEquals("einhundert Megabit pro Sekunde und zwanzig Megabyte pro Sekunde", say("100 Mbit/s und 20 MB/s"))
+        assertEquals("fünf Quadratmeter und zwölf Euro pro Kilogramm", say("5 m² und 12 €/kg"))
+        assertEquals("un → deux", say("un → deux", "fr-FR"))
+    }
+
+    @Test fun englishReaderRequests() {
+        assertEquals("John chapter three, verse sixteen", say("John 3:16", "en-US"))
+        assertEquals("John chapter three, verses sixteen to eighteen and twenty", say("Jn. 3:16-18,20", "en-GB"))
+        assertEquals("First Corinthians chapter thirteen, verses four to seven.", say("1 Cor. 13:4–7.", "en-US"))
+        assertEquals("Second Timothy chapter three, verse sixteen", say("II Tim 3:16", "en-US"))
+        assertEquals("Psalm twenty-three", say("Ps 23", "en-US"))
+        assertEquals("verse sixteen", say("v. 16", "en-US"))
+        assertEquals("John chapter three, verse sixteen to chapter four, verse two", say("John 3:16–4:2", "en-US"))
+        assertEquals("Psalm twenty-three, verse one", say("Ps 23:1", "en-US"))
+        assertEquals("There were five hundred thousand men.", say("There were 500,000 men.", "en-US"))
+        assertEquals("John 3:16 PM", say("John 3:16 PM", "en-US"))
+        assertEquals("one plus two equals three", say("1+2=3", "en-US"))
+        assertEquals("See chapter three, verse sixteen.", say("See chapter 3, verse 16.", "en-US"))
+    }
+
+    @Test fun localizedReferences() {
+        assertEquals("Juan capítulo tres, versículo dieciséis", say("Jn 3,16", "es-ES"))
+        assertEquals("Giovanni capitolo tre, versetto sedici", say("Gv 3,16", "it-IT"))
+        assertEquals("João capítulo três, versículo dezesseis", say("Jo 3:16", "pt-BR"))
+        assertEquals("dos por tres igual a seis", say("2×3=6", "es-ES"))
+        assertEquals("ad esempio due", say("ad es. 2", "it-IT"))
+        assertEquals("uno e due", say("1 & 2", "it-IT"))
+        assertEquals("dois mais três", say("2+3", "pt-PT"))
+    }
+
+    @Test fun everyBookAndAliasMatches() {
+        for (language in listOf("de", "en", "es", "it", "pt")) {
+            val refs = BibleReferences(language)
+            val books = BibleBooks.names(language)
+            assertEquals(73, books.values.toSet().size)
+            for ((key, name) in books) {
+                val expanded = refs.expand("$key 1:1")
+                assertTrue("$language $key -> $expanded", expanded.startsWith(name) ||
+                    (language == "de" && "Buch Mose" in expanded))
+                assertFalse("$language $key", ':' in expanded)
+            }
+        }
+    }
+}

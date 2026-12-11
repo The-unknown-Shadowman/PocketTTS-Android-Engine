@@ -153,7 +153,7 @@ class PocketTtsService : TextToSpeechService() {
                 Log.i(TAG, "SYNTH_AUDIO samples=${samples.size} total=$totalSamples blocks=$androidBlocks")
                 return true
             }
-            val spokenText = SpokenNumbers.normalize(text, pack.locale)
+            val spokenText = SpokenText.normalize(text, pack.locale)
             val ok = tts.synthesize(spokenText, voice.fileName, object : NativePocketTts.AudioSink {
                 override fun onAudio(samples: FloatArray): Boolean = deliver(effects?.process(samples) ?: samples)
             })
