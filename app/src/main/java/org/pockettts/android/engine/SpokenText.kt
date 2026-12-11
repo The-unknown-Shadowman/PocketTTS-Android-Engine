@@ -17,24 +17,46 @@ internal object SpokenText {
     private val singleWord = Regex("""\p{L}+""")
     private val dashAside = Regex("""[ \t]+[–—][ \t]+""")
     private val compactNouns = Regex("""\p{Lu}\p{Ll}+(?:[ \t]+[-–—][ \t]+\p{Lu}\p{Ll}+){2,7}\.?""")
+    private val compactWords = Regex("""\p{L}{2,}(?:[ \t]+[-–—][ \t]+\p{L}{2,}){2,7}\.?""")
+    private val spanishI = Regex("""(?i)^h?i(?![aeou])""")
     private val nounBreak = Regex("""[ \t]+[-–—][ \t]+""")
+    private val leadingDash = Regex("""^[-–—][ \t]+(?=\S)""")
+    private val introDash = Regex("""(?<=[:.!?])[ \t]+[-–—][ \t]+(?=\S)""")
+    private val numericRange = Regex("""[0-9][ \t]+[-–—][ \t]+[0-9]""")
     private val inlineBullet = Regex("""[ \t]+•[ \t]*""")
+
+    // A client may have folded all list lines into a single string.
+    private fun restoreDashList(text: String, language: String): String {
+        if (language !in languages || '\n' in text || '\r' in text || !nounBreak.containsMatchIn(text)) return text
+        val line = text.trim()
+        if (numericRange.containsMatchIn(line)) return text
+        val compact = if (language == "de") compactNouns else compactWords
+        if (compact.matches(line)) return "• " + nounBreak.replace(line, "\n• ")
+        val marker = leadingDash.find(line) ?: introDash.find(line) ?: return text
+        val body = line.substring(marker.range.last + 1)
+        if (!nounBreak.containsMatchIn(body) || body.none(Char::isLetter)) return text
+        return line.take(marker.range.first) + "\n• " + nounBreak.replace(body, "\n• ")
+    }
 
     /** Use one utterance for short word lists, preserving sentence breaks for longer entries. */
     fun synthesisParts(text: String, locale: Locale): List<String> {
-        val lines = when {
-            text.count { it == '•' } > 1 -> inlineBullet.replace(text, "\n• ")
-            locale.language == "de" && compactNouns.matches(text) -> "• " + nounBreak.replace(text, "\n• ")
-            else -> text
-        }
+        val language = locale.language
+        val lines = if (text.count { it == '•' } > 1) inlineBullet.replace(text, "\n• ")
+            else restoreDashList(text, language)
         if (!bullet.containsMatchIn(lines)) return listOf(normalize(lines, locale))
         val parts = bullet.split(lines)
         val intro = normalize(parts.first().trim(), locale).trimEnd(',', ';', ':').trimEnd()
         val items = parts.drop(1).map { normalize(it.trim(), locale).trimEnd(',', ';', ':').trimEnd() }
             .filter { it.isNotBlank() }
         val words = items.map { it.removeSuffix(".") }
-        val body = if (locale.language == "de" && words.size in 2..8 && words.all(singleWord::matches)) {
-            listOf(words.dropLast(1).joinToString(", ") + " und " + words.last())
+        val body = if (language in languages && words.size in 2..8 && words.all(singleWord::matches)) {
+            val conjunction = when (language) {
+                "de" -> "und"
+                "en" -> "and"
+                "es" -> if (spanishI.containsMatchIn(words.last())) "e" else "y"
+                else -> "e"
+            }
+            listOf(words.dropLast(1).joinToString(", ") + " $conjunction " + words.last())
         } else items
         return (listOf(intro) + body).filter(String::isNotBlank).map {
             if (it.last() in ".!?") it else "$it."

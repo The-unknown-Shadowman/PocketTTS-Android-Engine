@@ -13,10 +13,10 @@ voice.
 > See [compatibility and support](#compatibility-and-support) for requirements
 > and the environments covered by testing.
 
-## Current release: 0.5.7
+## Current release: 0.5.8
 
-[Download the signed APK](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.7/PocketTTS-Android-Engine-0.5.7.apk)
-· [Release notes and checksum](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.7)
+[Download the signed APK](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.8/PocketTTS-Android-Engine-0.5.8.apk)
+· [Release notes and checksum](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.8)
 · [Language packs](#language-packs)
 · [Changelog](CHANGELOG.md)
 
@@ -25,7 +25,19 @@ common units in the selected English, German, Italian, Portuguese, or Spanish
 model pack. For example, `2.5 kg` in English becomes “two point five kilograms”,
 and `2,5 kg` in Spanish becomes “dos coma cinco kilogramos”. The same preparation
 runs in **Read text aloud** and in apps using Pocket as their Android TTS engine.
-Number expansion works offline.
+Text preparation works offline and uses the language of the selected model pack.
+
+Short word lists can be read as a single phrase. For example, `bread – milk – cheese`
+becomes “bread, milk and cheese.” Longer bullet points use the configured sentence
+pause (250 ms by default). Keep each item on its own line where possible.
+A client that removes both line breaks and bullets can make a list ambiguous.
+
+The engine also expands clock times, durations, prices, common symbols and Bible
+references. For example, `€3.16` becomes “three euros and sixteen cents” in English,
+while `John 3:16` becomes “John chapter three, verse sixteen.” Use the decimal
+separator of the model language. Explicit book names help distinguish verses from
+times. These rules change the text sent to the model. Voice quality can still
+vary with the model, reference recording and input text.
 
 Adjust speech volume in Pocket's settings or on the read-aloud screen. That
 screen is also available through **Share → Pocket TTS** for plain text and
@@ -39,7 +51,7 @@ and settings.
 ## Language packs
 
 The app and model packs are separate downloads. The model ZIPs listed here are
-hosted in the 0.5.5 release and work with 0.5.7. For setup instructions, see
+hosted in the 0.5.5 release and work with 0.5.8. For setup instructions, see
 [Install and use](#install-and-use).
 
 | Language | Release asset |

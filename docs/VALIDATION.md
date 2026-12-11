@@ -1,5 +1,12 @@
 # Validation and compatibility checks
 
+## Release 0.5.8
+
+- Installed the signed ARM64 release (version code 33) over 0.5.7 on Android 16. The signing certificate matched the previous release and the installed APK matched the release SHA-256. A cold launch succeeded.
+- All 40 JVM tests passed. Release lint reported 0 errors and 15 warnings. Two speech effects tests and six model profile tests passed.
+- The installed app passed text preparation checks for all five languages, including lists, prices, times and Bible references. Run the instrumentation with `-e mode numbers-format` to repeat these checks.
+- With `-e mode speech-samples`, the public Android TTS interface returned non-silent WAV files for the installed German and English FP32 packs. The other three languages were checked as text on the phone. These checks do not assess pronunciation or audio artifacts.
+
 ## Release 0.5.7
 
 - The first signed 0.5.7 candidate updated 0.5.5 on an Android 14 emulator. The installed model checksum, selected voice and generation settings matched before and after the update.

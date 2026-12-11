@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.8](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.8) — 2026-12-11
+
+- Read short word lists as one phrase with a localized conjunction in all five model languages. Give longer bullet items their own sentence and respect the configured pause.
+- Expand times, durations, time ranges, euro prices and common unit prices. Preserve extra decimal precision for rates.
+- Read Bible references, common symbols, abbreviations and additional units aloud. Protect web and email addresses during text preparation.
+- Keep the existing model packs, voice data and settings. This update changes the text sent to the speech model.
+
 ## [0.5.7](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.7) — 2026-11-30
 
 - Spell out numbers, decimals, dates, ordinals, numbered lists, and common units before synthesis in the selected English, German, Italian, Portuguese, or Spanish model pack. This applies to Android TTS clients and the built-in read-aloud screen.

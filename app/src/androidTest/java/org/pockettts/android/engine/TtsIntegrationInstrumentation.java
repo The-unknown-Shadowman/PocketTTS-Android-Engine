@@ -51,6 +51,26 @@ public final class TtsIntegrationInstrumentation extends Instrumentation {
             }, "org.pockettts.android.engine"));
             require(initialized.await(30, TimeUnit.SECONDS), "TTS initialization timed out");
             require(status[0] == TextToSpeech.SUCCESS, "TTS initialization failed");
+            if ("speech-samples".equals(mode)) {
+                SpokenNumbersDeviceTest.run();
+                String[][] samples = {
+                    {"german-fp32", "Von 08:05 bis 10:30 Uhr.\n– Brot\n– Milch\n– Käse"},
+                    {"english-fp32", "At 08:05 the price is $3.16.\n– Bread\n– Milk"},
+                    {"spanish-fp32", "A las 08:05 cuesta 3,16 €.\n– Pan\n– Leche"},
+                    {"italian-fp32", "Alle 08:05 costa 3,16 €.\n– Pane\n– Latte"},
+                    {"portuguese-fp32", "Às 08:05 custa 3,16 €.\n– Pão\n– Leite"}
+                };
+                ArrayList<String> tested = new ArrayList<>();
+                for (String[] sample : samples) {
+                    if (tts.getVoices().stream().noneMatch(v -> v.getName().startsWith(sample[0] + "::"))) continue;
+                    long bytes = synthesize(sample[0], sample[1], "speech-" + sample[0], false);
+                    tested.add(sample[0] + " " + bytes);
+                }
+                require(!tested.isEmpty(), "No standard FP32 packs installed");
+                result.putString("result", "PASS: " + String.join(", ", tested));
+                code = Activity.RESULT_OK;
+                return;
+            }
             if ("numbers".equals(mode) || "numbers-baseline".equals(mode)) {
                 if ("numbers".equals(mode)) SpokenNumbersDeviceTest.run();
                 tts.setSpeechRate(1f);

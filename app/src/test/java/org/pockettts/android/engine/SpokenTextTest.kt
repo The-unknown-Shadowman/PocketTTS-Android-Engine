@@ -51,7 +51,7 @@ class SpokenTextTest {
         assertEquals(listOf("Brot und Käse."), parts("•Brot\n•Käse"))
         assertEquals(listOf("Milch und Brot."), parts("- [ ] Milch\n- [x] Brot"))
         assertEquals(listOf("acht Uhr fünf.", "drei Euro sechzehn Cent."), parts("- 08:05 Uhr\n- 3,16 €"))
-        assertEquals(listOf("Bread.", "Milk."), SpokenText.synthesisParts("* Bread\n* Milk", Locale.US))
+        assertEquals(listOf("Bread and Milk."), SpokenText.synthesisParts("* Bread\n* Milk", Locale.US))
         for (text in listOf("A - B", "Wort–Wort", "-5 °C\n+8 °C", "Erstens.\nZweitens.", "1. Eins\n2. Zwei",
                 "08:05–10:30 Uhr", "3,16–4,25 €", "Vorher\n- - -\nNachher", "Ein Satz\nüber zwei Zeilen.")) {
             assertEquals(listOf(say(text)), parts(text))
@@ -104,7 +104,7 @@ class SpokenTextTest {
         assertEquals("John chapter three, verse sixteen to chapter four, verse two", say("John 3:16–4:2", "en-US"))
         assertEquals("Psalm twenty-three, verse one", say("Ps 23:1", "en-US"))
         assertEquals("There were five hundred thousand men.", say("There were 500,000 men.", "en-US"))
-        assertEquals("John 3:16 PM", say("John 3:16 PM", "en-US"))
+        assertEquals("John three sixteen PM", say("John 3:16 PM", "en-US"))
         assertEquals("one plus two equals three", say("1+2=3", "en-US"))
         assertEquals("See chapter three, verse sixteen.", say("See chapter 3, verse 16.", "en-US"))
     }

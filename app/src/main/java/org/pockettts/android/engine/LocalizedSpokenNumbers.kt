@@ -44,7 +44,16 @@ internal class LocalizedSpokenNumbers(private val locale: Locale) {
     }
     private val ordinalRules by lazy(LazyThreadSafetyMode.NONE) { rules.ruleSetNames.toSet() }
 
-    fun normalize(text: String): String = tokens.replace(text) { match ->
+    fun normalize(input: String): String {
+        val timed = LocalizedTime.expand(input, language, ::spell)
+        val text = LocalizedPrices(language, number, """[+\-−]?$integer(?:$decimal[0-9]{1,12})?""")
+            .expand(timed) { sign, value, fraction, feminine ->
+                speakNumber(sign, value, fraction, feminine)
+            }
+        return normalizeTokens(text)
+    }
+
+    private fun normalizeTokens(text: String): String = tokens.replace(text) { match ->
         val value = match.value
         val start = match.range.first
         if (text.getOrNull(start - 1)?.let { it in ".,:/@_" } == true) return@replace value
@@ -97,7 +106,8 @@ internal class LocalizedSpokenNumbers(private val locale: Locale) {
             val n = digits(whole)
             val quantityValue = BigDecimal(if (fraction.isEmpty()) n.toString() else "$n.$fraction")
             val unit = LocalizedUnits.words(symbol, quantityValue, locale) ?: return@replace value
-            return@replace speakNumber(sign, n, fraction, symbol) + " " + unit
+            val feminine = if (symbol == "%" || symbol == "‰") null else symbol in feminineUnits
+            return@replace speakNumber(sign, n, fraction, feminine) + " " + unit
         }
         val parsed = number.matchEntire(core) ?: return@replace value
         val (_, sign, whole, fraction) = parsed.groupValues
@@ -115,7 +125,7 @@ internal class LocalizedSpokenNumbers(private val locale: Locale) {
 
     private fun digits(text: String): Long = text.filter { it in '0'..'9' }.toLong()
 
-    private fun speakNumber(sign: String, value: Long, fraction: String, unit: String? = null): String {
+    private fun speakNumber(sign: String, value: Long, fraction: String, feminine: Boolean? = null): String {
         val prefix = when (sign) {
             "-", "−" -> when (language) {
                 "it" -> "meno "
@@ -132,8 +142,8 @@ internal class LocalizedSpokenNumbers(private val locale: Locale) {
             else -> ""
         }
         val rule = when {
-            isEnglish || fraction.isNotEmpty() || unit == null || unit in setOf("%", "‰") -> "%spellout-numbering"
-            unit in feminineUnits -> "%spellout-cardinal-feminine"
+            isEnglish || fraction.isNotEmpty() || feminine == null -> "%spellout-numbering"
+            feminine -> "%spellout-cardinal-feminine"
             else -> "%spellout-cardinal-masculine"
         }
         val separator = when (language) {
