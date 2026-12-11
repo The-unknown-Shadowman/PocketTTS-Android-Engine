@@ -5,6 +5,12 @@ import java.util.Locale;
 /** Verify number preparation in the installed Android application as well. */
 final class SpokenNumbersDeviceTest {
     static void run() {
+        checkSpeech("de-DE", "08:05–10:30 Uhr", "acht Uhr fünf bis zehn Uhr dreißig");
+        checkSpeech("en-US", "€3.16", "three euros and sixteen cents");
+        checkSpeech("es-ES", "1,01 €", "un euro con un céntimo");
+        checkSpeech("it-IT", "08:05–10:30", "otto e cinque alle dieci e mezza");
+        checkSpeech("pt-PT", "– pão\n– leite", "pão e leite.");
+        checkSpeech("en-US", "John 3:16", "John chapter three, verse sixteen");
         check(Locale.US, "There were 500,000 men.", "There were five hundred thousand men.");
         check(Locale.UK, "500000", "five hundred thousand");
         check(Locale.GERMANY, "Es waren 500.000 Menschen.", "Es waren fünfhunderttausend Menschen.");
@@ -31,6 +37,11 @@ final class SpokenNumbersDeviceTest {
                 "Heute sind es zwanzig Grad Celsius und sechzig Prozent Luftfeuchtigkeit.");
         check(Locale.FRANCE, "500,000", "500,000");
         check(Locale.US, "Five hundred thousand men.", "Five hundred thousand men.");
+    }
+
+    private static void checkSpeech(String tag, String input, String expected) {
+        String actual = String.join(" ", SpokenText.INSTANCE.synthesisParts(input, Locale.forLanguageTag(tag)));
+        if (!expected.equals(actual)) throw new AssertionError(tag + " " + input + " -> " + actual);
     }
 
     private static void check(Locale locale, String input, String expected) {

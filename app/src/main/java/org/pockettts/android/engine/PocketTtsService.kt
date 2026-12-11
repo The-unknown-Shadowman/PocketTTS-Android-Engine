@@ -15,6 +15,7 @@ import kotlin.math.min
 class PocketTtsService : TextToSpeechService() {
     @Volatile private var engine: NativePocketTts? = null
     @Volatile private var loadedVoiceName: String? = null
+    @Volatile private var stopped = false
     private var engineKey: EngineKey? = null
 
     override fun onCreate() {
@@ -92,6 +93,7 @@ class PocketTtsService : TextToSpeechService() {
     override fun onSynthesizeText(request: SynthesisRequest, callback: SynthesisCallback) {
         // Android already calls this on its synthesis thread. The callback is valid
         // only until this method returns, so all audio and done/error must be sent here.
+        stopped = false
         val text = request.charSequenceText.toString()
         val locale = TtsLocales.fromLegacy(request.language.orEmpty(), request.country.orEmpty(), request.variant.orEmpty())
         val explicit = ModelPackRepository.findVoiceByName(this, request.voiceName)
@@ -153,10 +155,13 @@ class PocketTtsService : TextToSpeechService() {
                 Log.i(TAG, "SYNTH_AUDIO samples=${samples.size} total=$totalSamples blocks=$androidBlocks")
                 return true
             }
-            val spokenText = SpokenNumbers.normalize(text, pack.locale)
-            val ok = tts.synthesize(spokenText, voice.fileName, object : NativePocketTts.AudioSink {
-                override fun onAudio(samples: FloatArray): Boolean = deliver(effects?.process(samples) ?: samples)
-            })
+            val parts = SpokenText.synthesisParts(text, pack.locale)
+            val sink = object : NativePocketTts.AudioSink {
+                override fun onAudio(samples: FloatArray): Boolean =
+                    !stopped && deliver(effects?.process(samples) ?: samples)
+            }
+            // The engine adds the user's sentence pause at the end of each request.
+            val ok = parts.all { part -> !stopped && tts.synthesize(part, voice.fileName, sink) }
             val flushed = !ok || effects == null || deliver(effects.finish())
             if (ok && flushed && totalSamples > 0) {
                 val done = callback.done()
@@ -209,7 +214,10 @@ class PocketTtsService : TextToSpeechService() {
         }
     }
 
-    override fun onStop() { engine?.stop() }
+    override fun onStop() {
+        stopped = true
+        engine?.stop()
+    }
 
     override fun onDestroy() {
         engine?.close()

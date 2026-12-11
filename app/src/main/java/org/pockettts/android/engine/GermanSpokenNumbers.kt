@@ -17,8 +17,13 @@ internal object GermanSpokenNumbers {
     private val quantity = Regex(
         """${number.pattern}[ \t\u00a0\u202f]*((?-i:${GermanUnits.pattern}))(?![\p{L}\p{N}_/²³^]|[.-][\p{L}\p{N}_])"""
     )
+    private val euroRange = Regex(
+        """(?<![\p{L}\p{N}_.,:/+\-–−@])(${number.pattern})[ \t\u00a0\u202f]*(?:bis\b|[–—-])[ \t\u00a0\u202f]*""" +
+            """(?=${number.pattern}[ \t\u00a0\u202f]*(?:€|EUR|Euro)(?![\p{L}\p{N}_]))"""
+    )
+    private val prefixPrice = Regex("""(?:€|EUR)[ \t\u00a0\u202f]*(${number.pattern})(?![\p{L}\p{N}_/]|[.,][0-9])""")
     private val wordsOrNumbers = Regex(
-        """(?:https?://|www\.)\S+|(?<![\p{L}\p{N}_])${namedDate.pattern}(?![\p{L}\p{N}_])|(?<![\p{L}\p{N}_.,:/+\-–−@])${quantity.pattern}|[+\-−]?[\p{L}\p{N}_]+(?:[.,:/+\-–−@][\p{L}\p{N}_]+)*[.)]?""",
+        """(?:https?://|www\.)\S+|(?<![\p{L}\p{N}_])${namedDate.pattern}(?![\p{L}\p{N}_])|(?<![\p{L}\p{N}_.,:/+\-–−@])(?:${quantity.pattern}|${prefixPrice.pattern})|[+\-−]?[\p{L}\p{N}_]+(?:[.,:/+\-–−@][\p{L}\p{N}_]+)*[.)]?""",
         RegexOption.IGNORE_CASE
     )
     private val dateCue = Regex("""(?iu)\b(am|vom|zum|seit|bis|ab|den|dem|des|der)\s+$""")
@@ -29,10 +34,17 @@ internal object GermanSpokenNumbers {
     private val masculineNouns = setOf("platz", "schritt", "punkt", "abschnitt", "teil", "tag", "stock", "rang", "vers")
     private val otherHeadingNouns = setOf("runde", "folge", "etage", "seite", "kapitel", "mal", "quartal", "woche")
 
-    fun normalize(text: String): String = wordsOrNumbers.replace(text) { match ->
+    fun normalize(text: String): String {
+        val expanded = if ('€' in text || "EUR" in text || "Euro" in text) {
+            euroRange.replace(text) { it.groupValues[1] + " € bis " }
+        } else text
+        return normalizeTokens(expanded)
+    }
+
+    private fun normalizeTokens(text: String): String = wordsOrNumbers.replace(text) { match ->
         val start = match.range.first
         val before = text.substring((start - 32).coerceAtLeast(0), start)
-        val value = match.value
+        val value = prefixPrice.matchEntire(match.value)?.let { it.groupValues[1] + " €" } ?: match.value
         if (value.first().isLetter() || value.first() == '_') return@replace value
         if (text.getOrNull(start - 1)?.let { it in ".,:/@_" } == true || versionCue.containsMatchIn(before)) {
             return@replace value
@@ -42,6 +54,9 @@ internal object GermanSpokenNumbers {
             val integerValue = whole.replace(".", "").toLong()
             val isOne = integerValue == 1L && fraction.isEmpty()
             val spokenUnit = GermanUnits.spellOut(symbol, isOne)
+            if (fraction.length in 1..2 && (spokenUnit == "Euro" || spokenUnit.startsWith("Euro pro "))) {
+                return@replace signWord(sign) + euroPrice(integerValue, fraction) + spokenUnit.removePrefix("Euro")
+            }
             return@replace if (isOne) signWord(sign) + spokenUnit
                 else speakNumber(sign, integerValue, fraction) + " " + spokenUnit
         }
@@ -107,6 +122,15 @@ internal object GermanSpokenNumbers {
         speakNumber(sign, integerValue, fraction) + suffix?.toString().orEmpty()
     }
 
+    private fun euroPrice(euros: Long, fraction: String): String {
+        val cents = fraction.padEnd(2, '0').toLong()
+        fun count(n: Long) = if (n == 1L) "ein" else SpokenNumbers.german(n)
+        return buildList {
+            if (euros != 0L || cents == 0L) add(count(euros) + " Euro")
+            if (cents != 0L) add(count(cents) + " Cent")
+        }.joinToString(" ")
+    }
+
     private fun speakNumber(sign: String, number: Long, fraction: String): String {
         val decimal = if (fraction.isEmpty()) "" else " Komma " +
             fraction.map { SpokenNumbers.german(it.digitToInt().toLong()) }.joinToString(" ")
@@ -140,7 +164,7 @@ internal object GermanSpokenNumbers {
         return ordinalStem(day.toLong()) + ending + " " + months[month - 1] + yearWords
     }
 
-    private fun ordinalStem(value: Long): String = when (value) {
+    internal fun ordinalStem(value: Long): String = when (value) {
         1L -> "erst"
         3L -> "dritt"
         7L -> "siebt"
