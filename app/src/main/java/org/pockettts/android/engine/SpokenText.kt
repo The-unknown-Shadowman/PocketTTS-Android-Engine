@@ -14,17 +14,32 @@ internal object SpokenText {
             """(?:[-+*–—][ \t\u00a0]+|[•◦▪▫‣●○][ \t\u00a0]*)(?:\[[ xX]\][ \t\u00a0]+)?(?=\S)"""
     )
 
-    /** Keep actual item boundaries separate from punctuation inside each item. */
-    fun synthesisParts(text: String, locale: Locale): List<String> {
-        if (!bullet.containsMatchIn(text)) return listOf(normalize(text, locale))
-        return bullet.splitToSequence(text).map { part ->
-            val spoken = normalize(part.trim(), locale).trimEnd(',', ';', ':').trimEnd()
-            if (spoken.isEmpty() || spoken.last() in ".!?") spoken else "$spoken."
-        }.filter { it.isNotBlank() }.toList()
-    }
+    private val singleWord = Regex("""\p{L}+""")
+    private val dashAside = Regex("""[ \t]+[–—][ \t]+""")
+    private val compactNouns = Regex("""\p{Lu}\p{Ll}+(?:[ \t]+[-–—][ \t]+\p{Lu}\p{Ll}+){2,7}\.?""")
+    private val nounBreak = Regex("""[ \t]+[-–—][ \t]+""")
+    private val inlineBullet = Regex("""[ \t]+•[ \t]*""")
 
-    // The native engine already appends its configured pause to each utterance.
-    fun extraListPauseMs(sentencePauseMs: Int) = (500 - sentencePauseMs).coerceIn(0, 500)
+    /** Use one utterance for short word lists, preserving sentence breaks for longer entries. */
+    fun synthesisParts(text: String, locale: Locale): List<String> {
+        val lines = when {
+            text.count { it == '•' } > 1 -> inlineBullet.replace(text, "\n• ")
+            locale.language == "de" && compactNouns.matches(text) -> "• " + nounBreak.replace(text, "\n• ")
+            else -> text
+        }
+        if (!bullet.containsMatchIn(lines)) return listOf(normalize(lines, locale))
+        val parts = bullet.split(lines)
+        val intro = normalize(parts.first().trim(), locale).trimEnd(',', ';', ':').trimEnd()
+        val items = parts.drop(1).map { normalize(it.trim(), locale).trimEnd(',', ';', ':').trimEnd() }
+            .filter { it.isNotBlank() }
+        val words = items.map { it.removeSuffix(".") }
+        val body = if (locale.language == "de" && words.size in 2..8 && words.all(singleWord::matches)) {
+            listOf(words.dropLast(1).joinToString(", ") + " und " + words.last())
+        } else items
+        return (listOf(intro) + body).filter(String::isNotBlank).map {
+            if (it.last() in ".!?") it else "$it."
+        }
+    }
 
     fun normalize(text: String, locale: Locale): String {
         val lang = locale.language
@@ -130,6 +145,7 @@ internal object SpokenText {
             }
             // Keep the colon through number expansion so headings can still introduce lists.
             value = SpokenNumbers.normalize(value, locale)
+            value = dashAside.replace(value, ", ")
             value = proseColon.replace(value, ",")
             value = semicolon.replace(value, ", ")
             value = value.replace('„',' ').replace('“',' ').replace('”',' ').replace('«',' ').replace('»',' ')

@@ -160,14 +160,8 @@ class PocketTtsService : TextToSpeechService() {
                 override fun onAudio(samples: FloatArray): Boolean =
                     !stopped && deliver(effects?.process(samples) ?: samples)
             }
-            val gap = if (parts.size > 1) {
-                val extraMs = SpokenText.extraListPauseMs(checkNotNull(engineKey).sentencePauseMs)
-                FloatArray(SAMPLE_RATE * extraMs / 1000)
-            } else null
-            val ok = parts.withIndex().all { (index, part) ->
-                !stopped && (index == 0 || gap == null || gap.isEmpty() || sink.onAudio(gap)) &&
-                    !stopped && tts.synthesize(part, voice.fileName, sink)
-            }
+            // The engine adds the user's sentence pause at the end of each request.
+            val ok = parts.all { part -> !stopped && tts.synthesize(part, voice.fileName, sink) }
             val flushed = !ok || effects == null || deliver(effects.finish())
             if (ok && flushed && totalSamples > 0) {
                 val done = callback.done()
