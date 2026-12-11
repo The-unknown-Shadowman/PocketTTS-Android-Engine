@@ -17,7 +17,7 @@ class SpokenTextTest {
         assertEquals("Erstes Buch Mose Kapitel eins, Vers eins", say("1. Mose 1,1"))
         assertEquals("Johannes Kapitel drei, Vers sechzehn und die folgenden Verse.", say("Joh. 3,16ff."))
         assertEquals("Johannes Kapitel drei, Verse sechzehn a bis siebzehn b", say("Joh 3,16a–17b"))
-        assertEquals("Vers sechzehn, Denn es ist so.", say("¹⁶Denn es ist so."))
+        assertEquals("Der sechzehnte Vers, Denn es ist so.", say("¹⁶Denn es ist so."))
     }
 
     @Test fun everydayValuesAndReferencesStayDistinct() {

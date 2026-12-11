@@ -63,7 +63,8 @@ internal object SpokenText {
             }
             value = superscript.replace(value) { match ->
                 val digits = match.value.map { upperDigits.indexOf(it) }.joinToString("")
-                "$verse $digits, "
+                if (language == "de") "Der " + GermanSpokenNumbers.ordinalStem(digits.toLong()) + "e Vers, "
+                else "$verse $digits, "
             }
             if ('.' in value) value = abbreviation.replace(value) {
                 abbreviations.getValue(it.value.lowercase().replace(dotSpace, "."))

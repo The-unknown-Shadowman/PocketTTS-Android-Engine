@@ -140,7 +140,7 @@ internal object GermanSpokenNumbers {
         return ordinalStem(day.toLong()) + ending + " " + months[month - 1] + yearWords
     }
 
-    private fun ordinalStem(value: Long): String = when (value) {
+    internal fun ordinalStem(value: Long): String = when (value) {
         1L -> "erst"
         3L -> "dritt"
         7L -> "siebt"
