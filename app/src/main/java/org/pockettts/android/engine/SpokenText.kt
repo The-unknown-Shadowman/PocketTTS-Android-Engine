@@ -77,13 +77,25 @@ internal object SpokenText {
                 value = verseShort.replace(value, "Vers ")
                 value = value.replace("†", " Kreuz ").replace("‡", " Doppelkreuz ")
                 value = ratio.replace(value) { it.groupValues[1] + " " + it.groupValues[2] + " zu " + it.groupValues[3] }
+                if ("Uhr" in value && '.' in value) {
+                    value = dottedTime.replace(value) { it.value.replace('.', ':') }
+                }
+                value = duration.replace(value) { match ->
+                    val minutes = match.groupValues[3].startsWith("m", ignoreCase = true)
+                    val first = match.groupValues[1].toInt()
+                    val second = match.groupValues[2].toInt()
+                    buildList {
+                        if (first != 0 || second == 0) add(first.toString() + if (minutes) " min" else " h")
+                        if (second != 0) add(second.toString() + if (minutes) " s" else " min")
+                    }.joinToString(" und ")
+                }
                 value = clockRange.replace(value) { it.groupValues[1] + " bis " }
                 value = clock.replace(value) {
                     val hour = it.groupValues[1].toInt()
                     val minute = it.groupValues[2].toInt()
                     if (hour > 23 || minute > 59) it.value else {
                         val h = if (hour == 1) "ein" else SpokenNumbers.german(hour.toLong())
-                        h + " Uhr" + if (minute == 0) "" else (if (minute < 10) " null " else " ") + SpokenNumbers.german(minute.toLong())
+                        h + " Uhr" + if (minute == 0) "" else " " + SpokenNumbers.german(minute.toLong())
                     }
                 }
             }
@@ -126,8 +138,12 @@ internal object SpokenText {
     private val englishVerse = Regex("""(?i)(?<!\w)(vv?)\.[ \t]*(?=[1-9][0-9]{0,2}(?![\w:]))""")
     private val verseShort = Regex("""(?<!\w)V\.[ \t]*(?=[1-9][0-9]{0,2}(?![\w:]))""")
     private val ratio = Regex("""(?i)\b(Spielstand|Ergebnis|Verhältnis|Maßstab|Bildformat|Format):?[ \t]+([0-9]{1,6})[ \t]*:[ \t]*([0-9]{1,6})(?![\w:])""")
-    private val clockRange = Regex("""(?<![\w:])([0-9]{1,2}:[0-9]{2})[ \t]*[–—-][ \t]*(?=[0-9]{1,2}:[0-9]{2}(?![\w:]))""")
-    private val clock = Regex("""(?<![\w.,:/-])([0-9]{1,2}):([0-9]{2})(?:[ \t]*Uhr)?(?![\w:]|[.,][0-9])""")
+    // A dotted date must not become a time without an explicit Uhr.
+    private const val gap = """[ \t\u00a0\u202f]*"""
+    private val dottedTime = Regex("""(?<![\w.,:/])(?:[01]?[0-9]|2[0-3])\.[0-5][0-9](?=$gap(?:(?:bis\b|[–—-])$gap(?:[01]?[0-9]|2[0-3])[:.][0-5][0-9]$gap)?Uhr\b)""")
+    private val duration = Regex("""(?<![\w.,:/-])([0-9]{1,2}):([0-5][0-9])$gap(min|Minuten?|h|Stunden?)\b""")
+    private val clockRange = Regex("""(?<![\w:])([0-9]{1,2}:[0-9]{2})(?:${gap}Uhr)?$gap[–—-]$gap(?=[0-9]{1,2}:[0-9]{2}(?![\w:]))""")
+    private val clock = Regex("""(?<![\w.,:/-])([0-9]{1,2}):([0-9]{2})(?:${gap}Uhr)?(?![\w:]|[.,][0-9])""")
     private val proseColon = Regex("""(?<=\p{L}):(?=[ \t]+["„“«»\p{L}])""")
     private val semicolon = Regex("""[;；]+[ \t]*""")
 

@@ -83,6 +83,7 @@ internal object GermanUnits {
         "ct/kWh" to UnitWords("Cent pro Kilowattstunde"),
         "ct" to UnitWords("Cent"),
         "EUR" to UnitWords("Euro"),
+        "Euro" to UnitWords("Euro"),
         "CHF" to UnitWords("Schweizer Franken"),
         "USD" to UnitWords("US Dollar"),
         "$" to UnitWords("Dollar"),

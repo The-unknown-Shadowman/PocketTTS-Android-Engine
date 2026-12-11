@@ -37,7 +37,7 @@ class GermanSpokenNumbersTest {
             spoken("0, 7, 64 und 125."))
         assertEquals("minus zwölf Komma null fünf Grad und plus drei.",
             spoken("−12,05 Grad und +3."))
-        assertEquals("fünfhunderttausend Komma zwei fünf Euro.", spoken("500.000,25 Euro."))
+        assertEquals("fünfhunderttausend Euro fünfundzwanzig Cent.", spoken("500.000,25 Euro."))
     }
 
     @Test fun nonNumericIdentifiersAndMalformedValuesStayIntact() {

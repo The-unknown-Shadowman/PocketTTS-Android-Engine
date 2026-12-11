@@ -7,6 +7,41 @@ import java.util.Locale
 class SpokenTextTest {
     private fun say(text: String, tag: String = "de-DE") = SpokenText.normalize(text, Locale.forLanguageTag(tag))
 
+    @Test fun appointmentTimesAndExplicitDurations() {
+        assertEquals("Der Termin ist von acht Uhr fünf bis zehn Uhr dreißig.", say("Der Termin ist von 08:05 bis 10:30 Uhr."))
+        assertEquals("Der Termin ist von acht Uhr fünf bis zehn Uhr dreißig.", say("Der Termin ist von 08:05 Uhr bis 10:30 Uhr."))
+        assertEquals("Der Termin ist von acht Uhr fünf bis zehn Uhr dreißig.", say("Der Termin ist von 08:05 bis 10:30."))
+        assertEquals("Der Termin ist von acht Uhr fünf bis zehn Uhr dreißig.", say("Der Termin ist von 08:05 Uhr – 10:30 Uhr."))
+        assertEquals("Der Termin ist von acht Uhr fünf bis zehn Uhr dreißig.", say("Der Termin ist von 08.05 bis 10.30 Uhr."))
+        assertEquals("Der Termin ist von acht Uhr fünf bis zehn Uhr dreißig.", say("Der Termin ist von 08:05–10:30 Uhr."))
+        assertEquals("Um ein Uhr eins und um neun Uhr.", say("Um 01:01 Uhr und um 09:00 Uhr."))
+        assertEquals("Das dauert acht Minuten und fünf Sekunden.", say("Das dauert 8:05 Minuten."))
+        assertEquals("Dauer eine Stunde und fünf Minuten.", say("Dauer 1:05 h."))
+        assertEquals("Es dauert eine Sekunde.", say("Es dauert 0:01 min."))
+    }
+
+    @Test fun euroPricesAndDecimalPrecision() {
+        assertEquals("drei Euro sechzehn Cent", say("3,16 €"))
+        assertEquals("fünf Cent", say("0,05 €"))
+        assertEquals("ein Euro ein Cent", say("1,01 Euro"))
+        assertEquals("drei Euro", say("3,00 EUR"))
+        assertEquals("null Euro", say("0,00 €"))
+        assertEquals("ein Euro fünfzig Cent", say("1,5 €"))
+        assertEquals("ein Cent", say("0,01 €"))
+        assertEquals("minus drei Euro sechzehn Cent", say("-3,16 €"))
+        assertEquals("drei Euro sechzehn Cent", say("€ 3,16"))
+        assertEquals("drei Euro sechzehn Cent", say("EUR 3,16"))
+        assertEquals("fünfunddreißig Cent pro Kilowattstunde", say("0,35 €/kWh"))
+        assertEquals("null Komma drei fünf sieben Euro pro Kilowattstunde", say("0,357 €/kWh"))
+        assertEquals("drei Komma eins sechs Kilogramm", say("3,16 kg"))
+    }
+
+    @Test fun rangesWithOneTrailingUnit() {
+        assertEquals("acht Uhr fünf bis zehn Uhr dreißig", say("08.05-10.30 Uhr"))
+        assertEquals("neunundneunzig Cent bis ein Euro neunundneunzig Cent", say("0,99–1,99 €"))
+        assertEquals("von drei Euro sechzehn Cent bis vier Euro fünfundzwanzig Cent", say("von 3,16 bis 4,25 Euro"))
+    }
+
     @Test fun germanVerseListsAndChapterChanges() {
         assertEquals("Johannes Kapitel drei, Vers sechzehn.", say("Joh 3,16."))
         assertEquals("Erster Korintherbrief Kapitel dreizehn, Verse vier bis sieben, Kapitel vierzehn, Vers eins.",
@@ -21,10 +56,10 @@ class SpokenTextTest {
     }
 
     @Test fun everydayValuesAndReferencesStayDistinct() {
-        assertEquals("Um drei Uhr sechzehn kosten zwei Kilogramm drei Komma eins sechs Euro.",
+        assertEquals("Um drei Uhr sechzehn kosten zwei Kilogramm drei Euro sechzehn Cent.",
             say("Um 3:16 Uhr kosten 2 kg 3,16 €."))
         assertEquals("Spielstand drei zu zwei, Format sechzehn zu neun.", say("Spielstand 3:2, Format 16:9."))
-        assertEquals("acht Uhr null fünf bis zehn Uhr dreißig", say("08:05–10:30 Uhr"))
+        assertEquals("acht Uhr fünf bis zehn Uhr dreißig", say("08:05–10:30 Uhr"))
         assertEquals("Version 1.2.3, 192.168.1.43, https://example.com/John3:16?a=5&b=4",
             say("Version 1.2.3, 192.168.1.43, https://example.com/John3:16?a=5&b=4"))
         assertEquals("Kaffee und Tee, Menü, dann Einstellungen, dann Ton.", say("Kaffee & Tee; Menü → Einstellungen → Ton."))
