@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.9](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.9) — 2026-12-14
+
+- Read a letter suffix as part of the house number when a nearby street name identifies an address. This works with all five model languages. For example, the English voice reads `57A Jones St` with the letter A.
+- Continue to expand units such as amperes in measurements.
+
 ## [0.5.8](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.8) — 2026-12-11
 
 - Read short word lists as one phrase with a localized conjunction in all five model languages. Give longer bullet items their own sentence and respect the configured pause.

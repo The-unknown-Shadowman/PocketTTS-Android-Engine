@@ -101,6 +101,9 @@ internal class LocalizedSpokenNumbers(private val locale: Locale) {
             if (isEnglish && canonicalMarker != englishOrdinalSuffix(n)) return@replace value
             return@replace ordinal(n, canonicalMarker == "ª", canonicalMarker == "er")?.plus(punctuation) ?: value
         }
+        SpokenHouseNumbers.find(core, text, match.range)?.let { (number, letter) ->
+            return@replace speakNumber("", number, "") + " " + letter + punctuation
+        }
         quantity.matchEntire(value)?.let {
             val (_, sign, whole, fraction, symbol) = it.groupValues
             val n = digits(whole)
