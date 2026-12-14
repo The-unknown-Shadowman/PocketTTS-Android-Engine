@@ -49,6 +49,11 @@ internal object GermanSpokenNumbers {
         if (text.getOrNull(start - 1)?.let { it in ".,:/@_" } == true || versionCue.containsMatchIn(before)) {
             return@replace value
         }
+        val suffix = value.last().takeIf { it == '.' || it == ')' }
+        val core = if (suffix == null) value else value.dropLast(1)
+        SpokenHouseNumbers.find(core, text, match.range)?.let { (number, letter) ->
+            return@replace SpokenNumbers.german(number) + " " + letter + suffix?.toString().orEmpty()
+        }
         quantity.matchEntire(value)?.let { quantityMatch ->
             val (_, sign, whole, fraction, symbol) = quantityMatch.groupValues
             val integerValue = whole.replace(".", "").toLong()
@@ -61,8 +66,6 @@ internal object GermanSpokenNumbers {
                 else speakNumber(sign, integerValue, fraction) + " " + spokenUnit
         }
 
-        val suffix = value.last().takeIf { it == '.' || it == ')' }
-        val core = if (suffix == null) value else value.dropLast(1)
         val dateEnding = when (dateCue.find(before)?.groupValues?.get(1)?.lowercase()) {
             "am", "vom", "zum", "seit", "bis", "ab", "den", "dem", "des" -> "en"
             else -> "e"

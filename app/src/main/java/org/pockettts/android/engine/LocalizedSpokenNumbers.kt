@@ -101,16 +101,8 @@ internal class LocalizedSpokenNumbers(private val locale: Locale) {
             if (isEnglish && canonicalMarker != englishOrdinalSuffix(n)) return@replace value
             return@replace ordinal(n, canonicalMarker == "ª", canonicalMarker == "er")?.plus(punctuation) ?: value
         }
-        if (isEnglish) {
-            englishHouseNumber.matchEntire(core)?.let { houseNumber ->
-                // A letter in a street address is part of the house number.
-                if (englishStreetAfter.matchesAt(text, match.range.last + 1) ||
-                    englishStreetBefore.containsMatchIn(before)
-                ) {
-                    val (_, digits, letter) = houseNumber.groupValues
-                    return@replace speakNumber("", digits.toLong(), "") + " " + letter.uppercase(Locale.ROOT) + punctuation
-                }
-            }
+        SpokenHouseNumbers.find(core, text, match.range)?.let { (number, letter) ->
+            return@replace speakNumber("", number, "") + " " + letter + punctuation
         }
         quantity.matchEntire(value)?.let {
             val (_, sign, whole, fraction, symbol) = it.groupValues
@@ -222,12 +214,6 @@ internal class LocalizedSpokenNumbers(private val locale: Locale) {
         val isoDate = Regex("""([0-9]{4})-([0-9]{2})-([0-9]{2})""")
         val numericDate = Regex("""([0-9]{1,2})([/.-])([0-9]{1,2})\2([0-9]{4})""")
         val englishOrdinal = Regex("""([1-9][0-9]{0,14})(st|nd|rd|th)""", RegexOption.IGNORE_CASE)
-        val englishHouseNumber = Regex("""([1-9][0-9]{0,5})\h*([A-Za-z])""")
-        private const val streetWord = """(?:\p{Lu}[\p{L}\p{M}'’.-]*|[0-9]{1,3}(?i:st|nd|rd|th))"""
-        private const val streetType = """(?i:street|st|road|rd|avenue|ave|lane|ln|drive|dr|court|ct|place|pl|boulevard|blvd|terrace|ter|crescent|cres|way)\b"""
-        private const val streetName = """(?:$streetWord\h+){1,5}$streetType"""
-        val englishStreetAfter = Regex("""\h*,?\h+$streetName""")
-        val englishStreetBefore = Regex("""\b$streetName(?:\.?\h*,\h*|\h+)$""")
         val spanishOrdinal = Regex("""([1-9][0-9]{0,14})\.?(º|ª|(?<=\.)er)""", RegexOption.IGNORE_CASE)
         val romanceOrdinal = Regex("""([1-9][0-9]{0,14})\.?(º|ª)""")
         val feminineUnits = setOf("t", "s", "ms", "min", "h", "Wh", "kWh")

@@ -84,6 +84,25 @@ class LocalizedSpeechTest {
         check("en-US", "Head to Jones St, 57A.", "Head to Jones St, fifty-seven A.")
     }
 
+    @Test fun streetAddressesFollowTheSelectedModelLanguage() {
+        check("de-DE", "Hauptstraße 57A.", "Hauptstraße siebenundfünfzig A.")
+        check("de-DE", "Neue Straße 57 A", "Neue Straße siebenundfünfzig A")
+        check("es-ES", "Calle de Alcalá, 57A.", "Calle de Alcalá, cincuenta y siete A.")
+        check("it-IT", "Via Roma 57A.", "Via Roma cinquantasette A.")
+        check("pt-BR", "Rua das Flores, 57A.", "Rua das Flores, cinquenta e sete A.")
+        check("es-ES", "57A Avenida del Sol.", "cincuenta y siete A Avenida del Sol.")
+        check("pt-PT", "57A Jones St.", "cinquenta e sete A Jones St.")
+    }
+
+    @Test fun compactElectricalUnitsStillExpandInAllSupportedLanguages() {
+        check("de-DE", "57A am Kabel.", "siebenundfünfzig Ampere am Kabel.")
+        check("en-US", "57A at the cable.", "fifty-seven amperes at the cable.")
+        check("es-ES", "57A en el cable.", "cincuenta y siete amperios en el cable.")
+        check("it-IT", "57A sul cavo.", "cinquantasette ampere sul cavo.")
+        check("pt-BR", "57A no cabo.", "cinquenta e sete amperes no cabo.")
+        check("it-IT", "57A via cavo.", "cinquantasette ampere via cavo.")
+    }
+
     @Test fun englishElectricalUnitsStillExpandAroundAddressLikeText() {
         check("en-US", "Rated at 57A and 240 V.", "Rated at fifty-seven amperes and two hundred forty volts.")
         check("en-GB", "The cable carries 57 A on Jones St.", "The cable carries fifty-seven amperes on Jones St.")

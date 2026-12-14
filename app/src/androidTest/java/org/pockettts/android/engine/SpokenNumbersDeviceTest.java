@@ -14,6 +14,10 @@ final class SpokenNumbersDeviceTest {
         checkSpeech("en-US", "Head to your drop-off at 57A Jones St.",
                 "Head to your drop-off at fifty-seven A Jones St.");
         checkSpeech("en-US", "The cable is rated for 57A.", "The cable is rated for fifty-seven amperes.");
+        checkSpeech("de-DE", "Hauptstraße 57A.", "Hauptstraße siebenundfünfzig A.");
+        checkSpeech("es-ES", "Calle Mayor 57A.", "Calle Mayor cincuenta y siete A.");
+        checkSpeech("it-IT", "Via Roma 57A.", "Via Roma cinquantasette A.");
+        checkSpeech("pt-BR", "Rua das Flores 57A.", "Rua das Flores cinquenta e sete A.");
         check(Locale.US, "There were 500,000 men.", "There were five hundred thousand men.");
         check(Locale.UK, "500000", "five hundred thousand");
         check(Locale.GERMANY, "Es waren 500.000 Menschen.", "Es waren fünfhunderttausend Menschen.");
