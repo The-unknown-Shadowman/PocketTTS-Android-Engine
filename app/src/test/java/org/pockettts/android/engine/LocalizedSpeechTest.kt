@@ -76,6 +76,21 @@ class LocalizedSpeechTest {
         check("es-ES", "3,16 kg", "tres coma uno seis kilogramos")
     }
 
+    @Test fun englishHouseNumbersRetainTheirLetterSuffixInStreetAddresses() {
+        check("en-US", "Head to your drop-off at 57A Jones St.", "Head to your drop-off at fifty-seven A Jones St.")
+        check("en-GB", "57 A Jones Street", "fifty-seven A Jones Street")
+        check("en-AU", "Leave it at 57a O’Connell Rd.", "Leave it at fifty-seven A O’Connell Rd.")
+        check("en-US", "Deliver to 11B 5th Ave.", "Deliver to eleven B fifth Ave.")
+        check("en-US", "Head to Jones St, 57A.", "Head to Jones St, fifty-seven A.")
+    }
+
+    @Test fun englishElectricalUnitsStillExpandAroundAddressLikeText() {
+        check("en-US", "Rated at 57A and 240 V.", "Rated at fifty-seven amperes and two hundred forty volts.")
+        check("en-GB", "The cable carries 57 A on Jones St.", "The cable carries fifty-seven amperes on Jones St.")
+        check("en-US", "The supply drops to 5.7 A near Jones St.", "The supply drops to five point seven amperes near Jones St.")
+        check("en-US", "Firmware 57A, input 57A and 25W.", "Firmware 57A, input fifty-seven amperes and twenty-five watts.")
+    }
+
     @Test fun identifiersAndBibleReferencesAreNotClockTimes() {
         for (tag in listOf("en-US", "es-ES", "it-IT", "pt-BR")) {
             for (input in listOf("24:61", "12:30:45", "v2:15", "192.168.1.43", "https://example.org/12:05/3.16€")) {
