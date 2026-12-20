@@ -13,10 +13,10 @@ voice.
 > See [compatibility and support](#compatibility-and-support) for requirements
 > and the environments covered by testing.
 
-## Current release: 0.5.9
+## Current release: 0.5.10
 
-[Download the signed APK](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.9/PocketTTS-Android-Engine-0.5.9.apk)
-· [Release notes and checksum](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.9)
+[Download the signed APK](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.10/PocketTTS-Android-Engine-0.5.10.apk)
+· [Release notes and checksum](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.10)
 · [Language packs](#language-packs)
 · [Changelog](CHANGELOG.md)
 
@@ -51,7 +51,7 @@ and settings.
 ## Language packs
 
 The app and model packs are separate downloads. The model ZIPs listed here are
-hosted in the 0.5.5 release and work with 0.5.9. For setup instructions, see
+hosted in the 0.5.5 release and work with 0.5.10. For setup instructions, see
 [Install and use](#install-and-use).
 
 | Language | Release asset |

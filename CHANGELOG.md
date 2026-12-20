@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.10](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.10) — 2026-12-20
+
+- Update the packaged AndroidX Core and Core KTX libraries to 1.20.0.
+- Build with Gradle 9.9.4, which includes security fixes for the build tool.
+
 ## [0.5.9](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.9) — 2026-12-14
 
 - Read a letter suffix as part of the house number when a nearby street name identifies an address. This works with all five model languages. For example, the English voice reads `57A Jones St` with the letter A.
