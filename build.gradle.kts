@@ -5,7 +5,7 @@ buildscript {
     }
     dependencies {
         // AGP supplies built-in Kotlin; keep its compiler at the reviewed version.
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
     }
 }
 
