@@ -1,7 +1,8 @@
-# Bundled official Pocket TTS voices
+# Bundled Pocket TTS reference voices
 
-The release model packs bundle only the official default reference voices
-defined by Kyutai Pocket TTS. They do not contain user-imported recordings.
+The standard model packs bundle the default reference voices defined by Kyutai
+Pocket TTS. The Polish community pack bundles the reference recording documented
+by its model author.
 
 | Pack | Voice | Upstream recording | License and attribution |
 | --- | --- | --- | --- |
@@ -10,6 +11,7 @@ defined by Kyutai Pocket TTS. They do not contain user-imported recordings.
 | Italian | Giovanni | [`common_voice_it_36520747-enhanced-v2.mp3`](https://huggingface.co/kyutai/pocket-tts/blob/64ab7d24c479d736a83b8cc666c4a776fca30fda/common_voice_it_36520747-enhanced-v2.mp3) | Kyutai Pocket TTS model repository; CC BY 4.0 |
 | Portuguese | Rafael | [`g-Vi8PgmSY0-enhanced-v2.wav`](https://huggingface.co/kyutai/pocket-tts/blob/64ab7d24c479d736a83b8cc666c4a776fca30fda/g-Vi8PgmSY0-enhanced-v2.wav) | Kyutai Pocket TTS model repository; CC BY 4.0 |
 | Spanish | Lola | [`common_voice_es_19762977-enhanced-v2.mp3`](https://huggingface.co/kyutai/pocket-tts/blob/64ab7d24c479d736a83b8cc666c4a776fca30fda/common_voice_es_19762977-enhanced-v2.mp3) | Kyutai Pocket TTS model repository; CC BY 4.0 |
+| Polish (community) | Polski (CML-TTS) | [`reference.wav`](https://huggingface.co/shefowl/pocket-tts-polish-6l/blob/a8630f2a39055d3e5a91acb7922e31bd0c506cfe/reference.wav) | [CML-TTS](https://www.openslr.org/146) by Frederico S. Oliveira, Edresson Casanova, Arnaldo Candido Junior, Anderson S. Soares, and Arlindo R. Galvão Filho. Redistributed by shefowl under CC BY 4.0. |
 
 License: https://creativecommons.org/licenses/by/4.0/
 

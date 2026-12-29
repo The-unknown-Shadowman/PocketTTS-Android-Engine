@@ -13,17 +13,17 @@ voice.
 > See [compatibility and support](#compatibility-and-support) for requirements
 > and the environments covered by testing.
 
-## Current release: 0.5.10
+## Current release: 0.5.11
 
-[Download the signed APK](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.10/PocketTTS-Android-Engine-0.5.10.apk)
-· [Release notes and checksum](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.10)
+[Download the signed APK](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.11/PocketTTS-Android-Engine-0.5.11.apk)
+· [Release notes and checksums](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.11)
 · [Language packs](#language-packs)
 · [Changelog](CHANGELOG.md)
 
 Pocket TTS spells out numbers, decimals, dates, ordinals, numbered lists, and
-common units in the selected English, German, Italian, Portuguese, or Spanish
-model pack. For example, `2.5 kg` in English becomes “two point five kilograms”,
-and `2,5 kg` in Spanish becomes “dos coma cinco kilogramos”. The same preparation
+common units in the selected English, German, Italian, Polish, Portuguese, or
+Spanish model pack. For example, `3,16 zł` in Polish becomes “trzy złote i
+szesnaście groszy”. The same preparation
 runs in **Read text aloud** and in apps using Pocket as their Android TTS engine.
 Text preparation works offline and uses the language of the selected model pack.
 
@@ -50,17 +50,21 @@ and settings.
 
 ## Language packs
 
-The app and model packs are separate downloads. The model ZIPs listed here are
-hosted in the 0.5.5 release and work with 0.5.10. For setup instructions, see
-[Install and use](#install-and-use).
+The app and model packs are separate downloads. Install 0.5.11 for Polish text
+preparation. For setup instructions, see [Install and use](#install-and-use).
 
 | Language | Release asset |
 | --- | --- |
 | English | [PocketTTS-english-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-english-FP32.zip) |
 | German | [PocketTTS-german-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-german-FP32.zip) |
 | Italian | [PocketTTS-italian-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-italian-FP32.zip) |
+| Polish (experimental community model) | [PocketTTS-polish-6L-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.11/PocketTTS-polish-6L-FP32.zip) |
 | Portuguese | [PocketTTS-portuguese-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-portuguese-FP32.zip) |
 | Spanish | [PocketTTS-spanish-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-spanish-FP32.zip) |
+
+The Polish pack includes a reference voice and its own Polish tokenizer. ZIP
+import and speech synthesis were tested in an Android emulator. See
+[model pack details](docs/MODEL_PACKS.md#polish-community-pack).
 
 German experimental variants are also available as
 [PocketTTS-german-24L-FP32.zip](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.5/PocketTTS-german-24L-FP32.zip) and

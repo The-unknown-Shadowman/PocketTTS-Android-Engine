@@ -379,6 +379,81 @@ Baruc|Baruc,Br
 Primeiro Macabeus|1Macabeus,1Mcb
 Segundo Macabeus|2Macabeus,2Mcb
 """
+            "pl" -> """
+Księga Rodzaju|Rdz,Rodzaju,1Mż
+Księga Wyjścia|Wj,Wyjścia,2Mż
+Księga Kapłańska|Kpł,Kapłańska,3Mż
+Księga Liczb|Lb,Liczb,4Mż
+Księga Powtórzonego Prawa|Pwt,Powtórzonego Prawa,5Mż
+Księga Jozuego|Joz,Jozuego
+Księga Sędziów|Sdz,Sędziów
+Księga Rut|Rt,Rut
+Pierwsza Księga Samuela|1Sm,1Sam
+Druga Księga Samuela|2Sm,2Sam
+Pierwsza Księga Królewska|1Krl
+Druga Księga Królewska|2Krl
+Pierwsza Księga Kronik|1Krn
+Druga Księga Kronik|2Krn
+Księga Ezdrasza|Ezd,Ezdrasza
+Księga Nehemiasza|Ne,Neh,Nehemiasza
+Księga Estery|Est,Estery
+Księga Hioba|Hi,Jb,Job,Hioba
+Psalm|Ps,Psalm
+Księga Przysłów|Prz,Przysłów
+Księga Koheleta|Koh,Kzn,Ekl,Koheleta
+Pieśń nad Pieśniami|Pnp,Pieśń nad Pieśniami
+Księga Izajasza|Iz,Izajasza
+Księga Jeremiasza|Jr,Jeremiasza
+Lamentacje|Lm,Tr,Lamentacje
+Księga Ezechiela|Ez,Ezechiela
+Księga Daniela|Dn,Daniela
+Księga Ozeasza|Oz,Ozeasza
+Księga Joela|Jl,Joela
+Księga Amosa|Am,Amosa
+Księga Abdiasza|Ab,Abd,Abdiasza
+Księga Jonasza|Jon,Jo,Jonasza
+Księga Micheasza|Mi,Micheasza
+Księga Nahuma|Na,Nahuma,Księga Nahuma
+Księga Habakuka|Ha,Hab,Habakuka
+Księga Sofoniasza|So,Sofoniasza
+Księga Aggeusza|Ag,Aggeusza
+Księga Zachariasza|Za,Zachariasza
+Księga Malachiasza|Ml,Malachiasza
+Księga Tobiasza|Tb,Tob,Tobiasza
+Księga Judyty|Jdt,Judyty
+Księga Mądrości|Mdr,Mądrości
+Mądrość Syracha|Syr,Syracha
+Księga Barucha|Ba,Bar,Barucha
+Pierwsza Księga Machabejska|1Mch,1Mach
+Druga Księga Machabejska|2Mch,2Mach
+Ewangelia Mateusza|Mt,Mateusza,Ewangelia Mateusza
+Ewangelia Marka|Mk,Marka,Ewangelia Marka
+Ewangelia Łukasza|Łk,Lk,Łukasza,Ewangelia Łukasza
+Ewangelia Jana|J,Jn,Jana,Ewangelia Jana
+Dzieje Apostolskie|Dz,Dzieje Apostolskie
+List do Rzymian|Rz,List do Rzymian
+Pierwszy List do Koryntian|1Kor
+Drugi List do Koryntian|2Kor
+List do Galatów|Ga,List do Galatów
+List do Efezjan|Ef,List do Efezjan
+List do Filipian|Flp,Fil,List do Filipian
+List do Kolosan|Kol,List do Kolosan
+Pierwszy List do Tesaloniczan|1Tes,1Ts
+Drugi List do Tesaloniczan|2Tes,2Ts
+Pierwszy List do Tymoteusza|1Tm,1Tym
+Drugi List do Tymoteusza|2Tm,2Tym
+List do Tytusa|Tt,Tyt,List do Tytusa
+List do Filemona|Flm,Filem,List do Filemona
+List do Hebrajczyków|Hbr,Heb,List do Hebrajczyków
+List Jakuba|Jk,List Jakuba
+Pierwszy List Piotra|1P,1Pt
+Drugi List Piotra|2P,2Pt
+Pierwszy List Jana|1J,1Jn
+Drugi List Jana|2J,2Jn
+Trzeci List Jana|3J,3Jn
+List Judy|Jud,List Judy
+Apokalipsa Jana|Ap,Obj,Apokalipsa,Apokalipsa Jana
+"""
             else -> return emptyMap()
         }
         return buildMap {

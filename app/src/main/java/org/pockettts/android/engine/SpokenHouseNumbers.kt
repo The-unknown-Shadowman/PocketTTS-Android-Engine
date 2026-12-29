@@ -16,14 +16,18 @@ internal object SpokenHouseNumbers {
     private const val street = """(?:$englishStreet|$germanStreet|$prefixedStreet)"""
     private val streetAfter = Regex("""\h*,?\h+$street(?![\p{L}\p{N}_])""")
     private val streetBefore = Regex("""\b$street(?:\.?\h*,\h*|\h+)$""")
+    private val polishStreetBefore = Regex(
+        """\b(?i:ulica|ul|aleja|al|plac|pl)\.?\h+(?:$nameWord\h+){0,4}$nameWord(?:\h*,\h*|\h+)$"""
+    )
 
-    fun find(token: String, text: String, range: IntRange): Pair<Long, String>? {
+    fun find(token: String, text: String, range: IntRange, isPolish: Boolean = false): Pair<Long, String>? {
         val number = houseNumber.matchEntire(token) ?: return null
         val before = text.substring((range.first - 120).coerceAtLeast(0), range.first)
         // Punctuation attached to a token can mark the end of the sentence.
         val nextIsStreet = token.length == range.last - range.first + 1 &&
             streetAfter.matchesAt(text, range.last + 1)
-        if (!nextIsStreet && !streetBefore.containsMatchIn(before)) return null
+        if (!nextIsStreet && !streetBefore.containsMatchIn(before) &&
+            !(isPolish && polishStreetBefore.containsMatchIn(before))) return null
         return number.groupValues[1].toLong() to number.groupValues[2].uppercase(Locale.ROOT)
     }
 }

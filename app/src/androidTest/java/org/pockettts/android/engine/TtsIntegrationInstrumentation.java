@@ -51,6 +51,19 @@ public final class TtsIntegrationInstrumentation extends Instrumentation {
             }, "org.pockettts.android.engine"));
             require(initialized.await(30, TimeUnit.SECONDS), "TTS initialization timed out");
             require(status[0] == TextToSpeech.SUCCESS, "TTS initialization failed");
+            if ("polish".equals(mode)) {
+                Locale polish = Locale.forLanguageTag("pl-PL");
+                require(tts.isLanguageAvailable(polish) >= TextToSpeech.LANG_COUNTRY_AVAILABLE,
+                        "Polish country support missing");
+                String raw = "Spotkanie odbędzie się o 8:05. Mamy 3,16 zł i 2 kg jabłek.";
+                String spoken = SpokenText.INSTANCE.normalize(raw, polish);
+                require(spoken.equals("Spotkanie odbędzie się o ósmej pięć. Mamy trzy złote i szesnaście groszy i dwa kilogramy jabłek."),
+                        "Polish text normalization: " + spoken);
+                long bytes = synthesize("polish-6l-fp32", raw, "polish", false);
+                result.putString("result", "PASS: Polish normalization and Android TTS output, " + bytes + " bytes");
+                code = Activity.RESULT_OK;
+                return;
+            }
             if ("speech-samples".equals(mode)) {
                 SpokenNumbersDeviceTest.run();
                 String[][] samples = {
