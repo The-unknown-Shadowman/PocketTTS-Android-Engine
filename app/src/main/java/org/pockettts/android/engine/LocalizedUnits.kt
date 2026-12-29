@@ -99,12 +99,13 @@ internal object LocalizedUnits {
 
     val pattern = bySymbol.keys.sortedByDescending { it.length }.joinToString("|") { Regex.escape(it) }
 
-    fun words(symbol: String, value: BigDecimal, locale: Locale): String? {
-        val formatted = NumberFormatter.withLocale(locale)
+    @Suppress("DEPRECATION") // ICU exposes inflected unit forms through unitDisplayCase.
+    fun words(symbol: String, value: BigDecimal, locale: Locale, grammaticalCase: String? = null): String? {
+        val formatter = NumberFormatter.withLocale(locale)
             .unit(bySymbol.getValue(symbol))
             .unitWidth(NumberFormatter.UnitWidth.FULL_NAME)
             .precision(Precision.unlimited())
-            .format(value)
+        val formatted = (grammaticalCase?.let(formatter::unitDisplayCase) ?: formatter).format(value)
         val field = ConstrainedFieldPosition()
         while (formatted.nextPosition(field)) {
             when (field.field) {

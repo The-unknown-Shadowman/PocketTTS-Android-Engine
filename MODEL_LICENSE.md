@@ -24,6 +24,15 @@ Changes made by this project include exporting the PyTorch model graph to ONNX
 for Android inference and packaging the resulting files in an Android-importable
 archive. No training or fine-tuning is performed.
 
+## Polish community model
+
+The Polish 6-layer pack uses [pocket-tts-polish-6l by shefowl](https://huggingface.co/shefowl/pocket-tts-polish-6l),
+derived from Kyutai Pocket TTS. The model card lists the model under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Android pack
+exports the supplied weights to FP32 ONNX graphs and packages them with the
+original Polish SentencePiece tokenizer. Model weights and tokenizer come from
+[revision `cd9047e`](https://huggingface.co/shefowl/pocket-tts-polish-6l/tree/cd9047ee2fc9d1eb40ed38673d8b220485713863).
+
 ## Required responsible use
 
 Use of Pocket TTS must comply with applicable laws and the conditions shown on
@@ -33,7 +42,7 @@ deception, harassment, privacy invasion, misinformation, or other harmful or
 unauthorized activity.
 
 Voice recordings have their own copyright, privacy, publicity, and consent
-requirements. Release packs may include the official Pocket TTS default voices
-under CC BY 4.0 with the attribution documented in
+requirements. Release packs may include reference voices under CC BY 4.0 with
+the attribution documented in
 [`VOICE_ATTRIBUTION.md`](VOICE_ATTRIBUTION.md). For any additional recording,
 only import audio that you created yourself or are authorized to use.

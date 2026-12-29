@@ -1,13 +1,14 @@
 package org.pockettts.android.engine
 
 /** Recognize an explicit book before numbers, clocks or decimal commas are expanded. */
-internal class BibleReferences(language: String) {
+internal class BibleReferences(private val language: String) {
     private val names = BibleBooks.names(language)
     private val words = when (language) {
         "de" -> Words("Kapitel", "Vers", "Verse", "bis", "und", "Psalm", "der folgende Vers", "die folgenden Verse")
         "es" -> Words("capítulo", "versículo", "versículos", "a", "y", "Salmo", "el versículo siguiente", "los siguientes versículos")
         "it" -> Words("capitolo", "versetto", "versetti", "a", "e", "Salmo", "il versetto seguente", "i versetti seguenti")
         "pt" -> Words("capítulo", "versículo", "versículos", "a", "e", "Salmo", "o versículo seguinte", "os versículos seguintes")
+        "pl" -> Words("rozdział", "werset", "wersety", "do", "i", "Psalm", "następny werset", "następne wersety")
         else -> Words("chapter", "verse", "verses", "to", "and", "Psalm", "the following verse", "the following verses")
     }
     private val isGerman = language == "de"
@@ -20,7 +21,8 @@ internal class BibleReferences(language: String) {
             } else Regex.escape(key)
         }
         // Fixed bounds prevent a long punctuation sequence from exhausting the stack.
-        val group = """$number$gap[:,]$gap$verse(?:(?:\.|,$gap)$verse){0,24}(?:$gap(?:ff?|ss?)(?!\p{L}))?"""
+        val tail = if (language == "pl") "f{1,2}|s{1,2}|n{1,2}" else "ff?|ss?"
+        val group = """$number$gap[:,]$gap$verse(?:(?:\.|,$gap)$verse){0,24}(?:$gap(?:$tail)(?!\p{L}))?"""
         Regex("""(?<![\p{L}\p{N}_./@])($books)\.?$gap($group(?:$gap;$gap$group){0,10})(?![\p{L}\p{N}_:]|[.,][0-9]|[ \t]*(?:Uhr|[ap]\.?m\.?|horas?)\b)""", RegexOption.IGNORE_CASE)
     }
 
@@ -33,7 +35,12 @@ internal class BibleReferences(language: String) {
         }
         if (prepared.none { it == ':' || it == ',' }) return prepared
         return reference.replace(prepared) { match ->
-            val raw = match.groupValues[1].lowercase()
+            val book = match.groupValues[1]
+            val raw = book.lowercase()
+            if (language == "pl" && ((raw == "mi" && book == raw) ||
+                    (raw == "na" && clockLikeReference.matches(match.groupValues[2])))) {
+                return@replace match.value
+            }
             val key = if (raw in names) raw else
                 spaces.replace(romanPrefix.replace(raw) { it.groupValues[1].length.toString() }, "").replace(".", "")
             val name = if (isGerman && key.first().isDigit() && key.drop(1) in setOf("mose", "mos")) {
@@ -51,8 +58,10 @@ internal class BibleReferences(language: String) {
         val chapter = group.take(split)
         val verses = group.drop(split + 1)
         val tail = when {
-            verses.endsWith("ff") || verses.endsWith("ss") -> " " + words.and + " " + words.following
-            verses.endsWith("f") || verses.endsWith("s") -> " " + words.and + " " + words.next
+            verses.endsWith("ff") || verses.endsWith("ss") || verses.endsWith("nn") ->
+                " " + words.and + " " + words.following
+            verses.endsWith("f") || verses.endsWith("s") || verses.endsWith("n") ->
+                " " + words.and + " " + words.next
             else -> ""
         }
         // John 3:16-18,20 lists verse 20. Joh 3,16-4,2 changes chapter.
@@ -88,5 +97,6 @@ internal class BibleReferences(language: String) {
         val dash = Regex("[-–—]")
         val spaces = Regex("""[ \t\u00a0\u202f]+""")
         val romanPrefix = Regex("""^(i{1,3})(?:\.|[ \t]+)""")
+        val clockLikeReference = Regex("""(?:[01]?[0-9]|2[0-3]):[0-5][0-9]""")
     }
 }

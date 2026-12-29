@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.11](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.11) — 2026-12-29
+
+- Add Polish speech text preparation for numbers, dates, times, prices, units, lists, symbols, and Bible references.
+- Publish an experimental Polish FP32 language pack with the six-layer community model, its Polish tokenizer, and an attributed reference voice.
+- Verify model-pack import and Polish speech generation through the Android TTS service in an Android emulator.
+
 ## [0.5.10](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/tag/v0.5.10) — 2026-12-20
 
 - Update the packaged AndroidX Core and Core KTX libraries to 1.20.0.

@@ -9,7 +9,7 @@ internal object SpokenNumbers {
         if (text.none { it in '0'..'9' }) return text
         return when (locale.language) {
             "de" -> GermanSpokenNumbers.normalize(text)
-            "en", "es", "it", "pt" -> LocalizedSpokenNumbers(locale).normalize(text)
+            "en", "es", "it", "pt", "pl" -> LocalizedSpokenNumbers(locale).normalize(text)
             else -> text
         }
     }

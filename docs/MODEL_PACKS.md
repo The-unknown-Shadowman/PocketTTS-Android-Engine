@@ -27,10 +27,24 @@ voices/
 
 Open the [Language packs section](../README.md#language-packs) on the repository
 home page, or tap **Download language packs** in the app. Download `PocketTTS-<language>-FP32.zip` for English,
-German, Italian, Portuguese, or Spanish, then use **Import language pack (.zip)**
+German, Italian, Portuguese, or Spanish, or choose the Polish community ZIP
+described below. Use **Import language pack (.zip)**
 in the app. The APK and model ZIP are separate downloads. The source-code ZIP
 is not a model pack. Model export below is optional for contributors and custom
 packs.
+
+### Polish community pack
+
+The [Polish FP32 ZIP](https://github.com/The-unknown-Shadowman/PocketTTS-Android-Engine/releases/download/v0.5.11/PocketTTS-polish-6L-FP32.zip)
+contains the [shefowl six-layer model](https://huggingface.co/shefowl/pocket-tts-polish-6l),
+exported with the model's own SentencePiece tokenizer. The included reference
+voice comes from CML-TTS. See [model licensing](../MODEL_LICENSE.md) and
+[voice attribution](../VOICE_ATTRIBUTION.md) for sources.
+
+Use app version 0.5.11 or newer for Polish text preparation. ZIP import and
+synthesis through the Android TTS service were verified in an Android emulator.
+The Polish pack is experimental. Physical ARM64 device benchmarks for this model
+are pending.
 
 ## Manifest format
 

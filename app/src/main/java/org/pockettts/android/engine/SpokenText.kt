@@ -5,7 +5,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Prepares text only for synthesis. Screen text and installed voice data stay intact. */
 internal object SpokenText {
-    private val languages = listOf("de", "en", "es", "it", "pt")
+    private val languages = listOf("de", "en", "es", "it", "pt", "pl")
     private val dictionaries = ConcurrentHashMap<String, Dictionary>()
     private val protected = Regex("""(?:https?://|www\.|mailto:)\S+|[\w.+-]+@[\w.-]+\.[a-z]{2,}""", RegexOption.IGNORE_CASE)
 
@@ -54,6 +54,7 @@ internal object SpokenText {
                 "de" -> "und"
                 "en" -> "and"
                 "es" -> if (spanishI.containsMatchIn(words.last())) "e" else "y"
+                "pl" -> "i"
                 else -> "e"
             }
             listOf(words.dropLast(1).joinToString(", ") + " $conjunction " + words.last())
@@ -95,17 +96,21 @@ internal object SpokenText {
             "en" -> mapOf("e.g." to "for example", "i.e." to "that is", "etc." to "and so on", "cf." to "compare")
             "es" -> mapOf("p.ej." to "por ejemplo", "pág." to "página", "etc." to "etcétera")
             "it" -> mapOf("ad es." to "ad esempio", "ecc." to "eccetera", "cfr." to "confronta")
+            "pl" -> mapOf("np." to "na przykład", "tj." to "to jest", "tzn." to "to znaczy",
+                "m.in." to "między innymi", "itd." to "i tak dalej", "itp." to "i tym podobne",
+                "ok." to "około", "św." to "święty", "ww." to "wersety",
+                "ul." to "ulica", "al." to "aleja", "pl." to "plac")
             else -> mapOf("p.ex." to "por exemplo", "pág." to "página", "etc." to "e assim por diante")
         }.mapKeys { it.key.lowercase() }
         private val abbreviation = Regex(abbreviations.keys.joinToString("|", """(?<![\p{L}\p{N}_./@])(?:""",
             """)(?![\p{L}\p{N}_./@])""") { key ->
             key.dropLast(1).split('.').joinToString("""\.[ \t]*""") { Regex.escape(it) } + """\."""
         }, RegexOption.IGNORE_CASE)
-        private val verse = listOf("Vers", "verse", "versículo", "versetto", "versículo")[index]
-        private val times = listOf("mal", "times", "por", "per", "vezes")[index]
-        private val next = listOf("dann", "then", "luego", "poi", "depois")[index]
-        private val plus = listOf("plus", "plus", "más", "più", "mais")[index]
-        private val minus = listOf("minus", "minus", "menos", "meno", "menos")[index]
+        private val verse = listOf("Vers", "verse", "versículo", "versetto", "versículo", "werset")[index]
+        private val times = listOf("mal", "times", "por", "per", "vezes", "razy")[index]
+        private val next = listOf("dann", "then", "luego", "poi", "depois", "następnie")[index]
+        private val plus = listOf("plus", "plus", "más", "più", "mais", "plus")[index]
+        private val minus = listOf("minus", "minus", "menos", "meno", "menos", "minus")[index]
 
         fun expand(input: String, locale: Locale): String {
             if (input.isBlank()) return input
@@ -122,6 +127,18 @@ internal object SpokenText {
             }
             if ('.' in value) value = abbreviation.replace(value) {
                 abbreviations.getValue(it.value.lowercase().replace(dotSpace, "."))
+            }
+            if (language == "pl") {
+                value = polishHalf.replace(value, "$1,5")
+                value = polishNumberLabel.replace(value, "numer")
+                value = chemistry.replace(value) { if (it.value == "CO₂") "dwutlenek węgla" else "woda" }
+                value = polishYearMarker.replace(value) {
+                    if (it.range.last == value.lastIndex || sentenceAfterYear.matchesAt(value, it.range.last + 1)) "roku."
+                    else "roku"
+                }
+                value = value.replace("℃", " °C").replace("℉", " °F")
+                value = value.replace("†", " krzyż ").replace("‡", " podwójny krzyż ")
+                value = polishMenu.replace(value) { it.groupValues[1] + ", " + next + " " }
             }
             if (language == "de") {
                 value = mixedHalf.replace(value) { it.groupValues[1] + ",5 " }
@@ -167,10 +184,14 @@ internal object SpokenText {
             }
             // Keep the colon through number expansion so headings can still introduce lists.
             value = SpokenNumbers.normalize(value, locale)
+            if (language == "pl") {
+                value = polishStandaloneSymbol.replace(value) { " " + polishSymbolNames.getValue(it.value) + " " }
+            }
             value = dashAside.replace(value, ", ")
             value = proseColon.replace(value, ",")
             value = semicolon.replace(value, ", ")
             value = value.replace('„',' ').replace('“',' ').replace('”',' ').replace('«',' ').replace('»',' ')
+            if (language == "pl") value = value.replace('"', ' ')
             value = repeatedSpaces.replace(value, " ").replace(beforeMark, "$1")
             if (!input.first().isWhitespace()) value = value.trimStart()
             if (!input.last().isWhitespace()) value = value.trimEnd()
@@ -189,6 +210,14 @@ internal object SpokenText {
     private val menu = Regex("""(?i)\b(Menü|menu|menú|Einstellungen|settings|ajustes|impostazioni|configurações|Ansicht|Optionen|options|sistema|system|audio|Ton)[ \t]*(?:→|➜|➡|->)[ \t]*(?=\p{L})""")
     private val chemistry = Regex("""(?<![\p{L}\p{N}_])(?:CO₂|H₂O)(?![\p{L}\p{N}_])""")
     private val mixedHalf = Regex("""(?<![\w.,])([0-9]{1,12})[ \t]*½(?=[ \t]*(?:kg|g|l|L|Liter|Stunden|TL|EL)\b)""")
+    private val polishHalf = Regex("""(?<![\p{L}\p{N}_.,])([0-9]{1,12})\h*½(?=\h*(?:kg|g|[lL]|h)\b)""")
+    private val polishNumberLabel = Regex("""(?iu)\bnr\.?(?=\h+[0-9])""")
+    private val polishYearMarker = Regex("""(?<=[0-9]{4}\h)r\.(?!\p{L})""")
+    private val sentenceAfterYear = Regex("""\s+\p{Lu}""")
+    private val polishMenu = Regex("""(?iu)\b(ustawienia|dźwięk|opcje|widok|powiadomienia)\h*(?:→|➜|➡|->)\h*(?=\p{L})""")
+    private val polishStandaloneSymbol = Regex("""(?<![\p{L}\p{N}_])[%‰€£$°#@](?![\p{L}\p{N}_])""")
+    private val polishSymbolNames = mapOf("%" to "procent", "‰" to "promil", "€" to "euro", "£" to "funt",
+        "$" to "dolar", "°" to "stopień", "#" to "kratka", "@" to "małpa")
     private val shortPsalm = Regex("""(?i)\b(?:ps|psa|pss|sal|sl)\.?[ \t]+[0-9]""")
     private val englishVerse = Regex("""(?i)(?<!\w)(vv?)\.[ \t]*(?=[1-9][0-9]{0,2}(?![\w:]))""")
     private val verseShort = Regex("""(?<!\w)V\.[ \t]*(?=[1-9][0-9]{0,2}(?![\w:]))""")
@@ -202,50 +231,50 @@ internal object SpokenText {
     private val proseColon = Regex("""(?<=\p{L}):(?=[ \t]+["„“«»\p{L}])""")
     private val semicolon = Regex("""[;；]+[ \t]*""")
 
-    // Spellings | German | English | Spanish | Italian | Portuguese
+    // Spellings | German | English | Spanish | Italian | Portuguese | Polish
     private const val symbolsTable = """
-→ ⟶ ➜ ➝ ➞ ➟ ➠ ➡ ➔ ➙ ➤ ➥ ➲ ⇨ ⮕ ⟹ ⇒ ↦ ↪ -> --> => ==>|Pfeil nach rechts|right arrow|flecha a la derecha|freccia a destra|seta para a direita
-← ⟵ ⬅ ⇐ ⇦ ↩ <- <-- <==|Pfeil nach links|left arrow|flecha a la izquierda|freccia a sinistra|seta para a esquerda
-↑ ⬆ ⇧ ⤴ ▲|Pfeil nach oben|up arrow|flecha hacia arriba|freccia in alto|seta para cima
-↓ ⬇ ⇩ ⤵ ▼|Pfeil nach unten|down arrow|flecha hacia abajo|freccia in basso|seta para baixo
-↔ ⇔ ⟷ ⟺ <-> <=> <--> ⇄ ⇆|in beide Richtungen|both ways|en ambos sentidos|in entrambe le direzioni|nos dois sentidos
-≤ <=|kleiner oder gleich|less than or equal to|menor o igual que|minore o uguale a|menor ou igual a
-≥ >=|größer oder gleich|greater than or equal to|mayor o igual que|maggiore o uguale a|maior ou igual a
-<|kleiner als|less than|menor que|minore di|menor que
->|größer als|greater than|mayor que|maggiore di|maior que
-≠ !=|ungleich|not equal to|distinto de|diverso da|diferente de
-= ==|gleich|equals|igual a|uguale a|igual a
-≈ ≃ ≅|ungefähr|approximately|aproximadamente|circa|aproximadamente
-± +/-|plus minus|plus or minus|más o menos|più o meno|mais ou menos
-× ⋅|mal|times|por|per|vezes
-÷|geteilt durch|divided by|dividido por|diviso per|dividido por
-√|Wurzel aus|square root of|raíz cuadrada de|radice quadrata di|raiz quadrada de
-∞|unendlich|infinity|infinito|infinito|infinito
-π|Pi|pi|pi|pi greco|pi
-½|ein halb|one half|un medio|un mezzo|um meio
-¼|ein Viertel|one quarter|un cuarto|un quarto|um quarto
-¾|drei Viertel|three quarters|tres cuartos|tre quarti|três quartos
-⅓|ein Drittel|one third|un tercio|un terzo|um terço
-⅔|zwei Drittel|two thirds|dos tercios|due terzi|dois terços
-§|Paragraph|section|sección|paragrafo|seção
-§§|Paragraphen|sections|secciones|paragrafi|seções
-№|Nummer|number|número|numero|número
-& &&|und|and|y|e|e
-©|Copyright|copyright|derechos de autor|diritto d'autore|direitos autorais
-®|eingetragenes Warenzeichen|registered trademark|marca registrada|marchio registrato|marca registrada
-✓ ✔ ✅ ☑|erledigt|done|hecho|fatto|concluído
-❌ ✗ ✘|Fehler|error|error|errore|erro
-⚠ ❗|Achtung|warning|atención|attenzione|atenção
-ℹ|Hinweis|information|información|informazione|informação
-💡|Tipp|tip|consejo|consiglio|dica
-📎|Anhang|attachment|archivo adjunto|allegato|anexo
-🔋|Akku|battery|batería|batteria|bateria
-📅|Termin|appointment|cita|appuntamento|compromisso
-📍|Standort|location|ubicación|posizione|localização
-☀|Sonne|sun|sol|sole|sol
-🌧|Regen|rain|lluvia|pioggia|chuva
-❄|Schnee|snow|nieve|neve|neve
-• ▪ ◦ ▫ ¶|,|,|,|,|,
-…|.|.|.|.|.
+→ ⟶ ➜ ➝ ➞ ➟ ➠ ➡ ➔ ➙ ➤ ➥ ➲ ⇨ ⮕ ⟹ ⇒ ↦ ↪ -> --> => ==>|Pfeil nach rechts|right arrow|flecha a la derecha|freccia a destra|seta para a direita|strzałka w prawo
+← ⟵ ⬅ ⇐ ⇦ ↩ <- <-- <==|Pfeil nach links|left arrow|flecha a la izquierda|freccia a sinistra|seta para a esquerda|strzałka w lewo
+↑ ⬆ ⇧ ⤴ ▲|Pfeil nach oben|up arrow|flecha hacia arriba|freccia in alto|seta para cima|strzałka w górę
+↓ ⬇ ⇩ ⤵ ▼|Pfeil nach unten|down arrow|flecha hacia abajo|freccia in basso|seta para baixo|strzałka w dół
+↔ ⇔ ⟷ ⟺ <-> <=> <--> ⇄ ⇆|in beide Richtungen|both ways|en ambos sentidos|in entrambe le direzioni|nos dois sentidos|w obie strony
+≤ <=|kleiner oder gleich|less than or equal to|menor o igual que|minore o uguale a|menor ou igual a|mniejsze lub równe
+≥ >=|größer oder gleich|greater than or equal to|mayor o igual que|maggiore o uguale a|maior ou igual a|większe lub równe
+<|kleiner als|less than|menor que|minore di|menor que|mniejsze niż
+>|größer als|greater than|mayor que|maggiore di|maior que|większe niż
+≠ !=|ungleich|not equal to|distinto de|diverso da|diferente de|różne od
+= ==|gleich|equals|igual a|uguale a|igual a|równa się
+≈ ≃ ≅|ungefähr|approximately|aproximadamente|circa|aproximadamente|w przybliżeniu
+± +/-|plus minus|plus or minus|más o menos|più o meno|mais ou menos|plus minus
+× ⋅|mal|times|por|per|vezes|razy
+÷|geteilt durch|divided by|dividido por|diviso per|dividido por|podzielone przez
+√|Wurzel aus|square root of|raíz cuadrada de|radice quadrata di|raiz quadrada de|pierwiastek z
+∞|unendlich|infinity|infinito|infinito|infinito|nieskończoność
+π|Pi|pi|pi|pi greco|pi|pi
+½|ein halb|one half|un medio|un mezzo|um meio|pół
+¼|ein Viertel|one quarter|un cuarto|un quarto|um quarto|jedna czwarta
+¾|drei Viertel|three quarters|tres cuartos|tre quarti|três quartos|trzy czwarte
+⅓|ein Drittel|one third|un tercio|un terzo|um terço|jedna trzecia
+⅔|zwei Drittel|two thirds|dos tercios|due terzi|dois terços|dwie trzecie
+§|Paragraph|section|sección|paragrafo|seção|paragraf
+§§|Paragraphen|sections|secciones|paragrafi|seções|paragrafy
+№|Nummer|number|número|numero|número|numer
+& &&|und|and|y|e|e|i
+©|Copyright|copyright|derechos de autor|diritto d'autore|direitos autorais|prawa autorskie
+®|eingetragenes Warenzeichen|registered trademark|marca registrada|marchio registrato|marca registrada|zastrzeżony znak towarowy
+✓ ✔ ✅ ☑|erledigt|done|hecho|fatto|concluído|gotowe
+❌ ✗ ✘|Fehler|error|error|errore|erro|błąd
+⚠ ❗|Achtung|warning|atención|attenzione|atenção|uwaga
+ℹ|Hinweis|information|información|informazione|informação|informacja
+💡|Tipp|tip|consejo|consiglio|dica|wskazówka
+📎|Anhang|attachment|archivo adjunto|allegato|anexo|załącznik
+🔋|Akku|battery|batería|batteria|bateria|bateria
+📅|Termin|appointment|cita|appuntamento|compromisso|termin
+📍|Standort|location|ubicación|posizione|localização|lokalizacja
+☀|Sonne|sun|sol|sole|sol|słońce
+🌧|Regen|rain|lluvia|pioggia|chuva|deszcz
+❄|Schnee|snow|nieve|neve|neve|śnieg
+• ▪ ◦ ▫ ¶|,|,|,|,|,|,
+…|.|.|.|.|.|.
 """
 }

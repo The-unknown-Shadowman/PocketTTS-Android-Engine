@@ -15,7 +15,8 @@ class LocalizedSpeechTest {
             Triple("en-US", "bread milk cheese", "bread, milk and cheese."),
             Triple("es-ES", "pan leche queso", "pan, leche y queso."),
             Triple("it-IT", "pane latte formaggio", "pane, latte e formaggio."),
-            Triple("pt-BR", "pão leite queijo", "pão, leite e queijo.")
+            Triple("pt-BR", "pão leite queijo", "pão, leite e queijo."),
+            Triple("pl-PL", "chleb mleko ser", "chleb, mleko i ser.")
         )) {
             val locale = Locale.forLanguageTag(tag)
             val items = words.split(" ")
@@ -120,5 +121,48 @@ class LocalizedSpeechTest {
         check("it-IT", "Gv 3:16", "Giovanni capitolo tre, versetto sedici")
         check("pt-BR", "Jo 3:16", "João capítulo três, versículo dezesseis")
         check("es-ES", "Jn 3:16", "Juan capítulo tres, versículo dieciséis")
+    }
+
+    @Test fun polishClocksAndDates() {
+        check("pl-PL", "Spotkanie odbędzie się o 8:05.", "Spotkanie odbędzie się o ósmej pięć.")
+        check("pl-PL", "Od 08:05–10:30.", "Od ósmej pięć do dziesiątej trzydzieści.")
+        check("pl-PL", "Na 08:05.", "Na ósmą pięć.")
+        check("pl-PL", "O godz. 09.00.", "O dziewiątej.")
+        check("pl-PL", "2:05 h", "dwie godziny i pięć minut")
+        check("pl-PL", "0:01 min", "jedna sekunda")
+        check("pl-PL", "01.05.2026", "pierwszy maja dwa tysiące dwudziestego szóstego")
+        check("pl-PL", "Dnia 22 maja 2026 r.", "Dnia dwudziestego drugiego maja dwa tysiące dwudziestego szóstego roku.")
+        check("pl-PL", "W 2026 r. zaczniemy.", "W dwa tysiące dwudziestym szóstym roku zaczniemy.")
+        check("pl-PL", "Przed 12.06.2026.", "Przed dwunastym czerwca dwa tysiące dwudziestego szóstego.")
+        check("pl-PL", "2026-12-29", "dwudziesty dziewiąty grudnia dwa tysiące dwudziestego szóstego")
+        check("pl-PL", "Wynik 3:16.", "Wynik trzy do szesnastu.")
+    }
+
+    @Test fun polishNumbersPricesAndUnits() {
+        check("pl-PL", "1 234,05", "tysiąc dwieście trzydzieści cztery przecinek zero pięć")
+        check("pl-PL", "1. Otwórz\n2) Sprawdź\n3. Zapisz", "pierwszy, Otwórz\ndrugi, Sprawdź\ntrzeci, Zapisz")
+        check("pl-PL", "3,16 zł", "trzy złote i szesnaście groszy")
+        check("pl-PL", "PLN 21,05", "dwadzieścia jeden złotych i pięć groszy")
+        check("pl-PL", "-0,02 zł", "minus dwa grosze")
+        check("pl-PL", "0,35 zł/kg", "trzydzieści pięć groszy za kilogram")
+        check("pl-PL", "1,50–3,00 zł", "od jednego złotego i pięćdziesięciu groszy do trzech złotych")
+        check("pl-PL", "2 kg i 5 kg", "dwa kilogramy i pięć kilogramów")
+        check("pl-PL", "do 2 kg", "do dwóch kilogramów")
+        check("pl-PL", "1½ kg", "jeden przecinek pięć kilograma")
+        check("pl-PL", "−3 °C i 2 h", "minus trzy stopnie Celsjusza i dwie godziny")
+        check("pl-PL", "ul. Długa 57A", "ulica Długa pięćdziesiąt siedem A")
+        check("pl-PL", "Prąd 57A", "Prąd pięćdziesiąt siedem amperów")
+    }
+
+    @Test fun polishSymbolsAndBibleReferencesReuseTheSharedRules() {
+        check("pl-PL", "Ustawienia → dźwięk; np. 3 × 2 ≥ 5.", "Ustawienia, następnie dźwięk, na przykład trzy razy dwa większe lub równe pięć.")
+        check("pl-PL", "Start → Meta", "Start strzałka w prawo Meta")
+        check("pl-PL", "Nr 3: © 2026; ✅", "numer trzy, prawa autorskie dwa tysiące dwadzieścia sześć, gotowe")
+        check("pl-PL", "J 3,16 i 1 Kor 13:4–7", "Ewangelia Jana rozdział trzy, werset szesnaście i Pierwszy List do Koryntian rozdział trzynaście, wersety cztery do siedmiu")
+        check("pl-PL", "Ps 23", "Psalm dwadzieścia trzy")
+        for (input in listOf("wersja 2.0.1", "12:30:45", "192.168.1.43", "https://example.org/12:05/3,16",
+            "test3@example.org", "AB12", "31.02.2026")) {
+            check("pl-PL", input, input)
+        }
     }
 }
